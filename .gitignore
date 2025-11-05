@@ -1,0 +1,6 @@
+SmartPresenceClient/.env
+SmartPresenceClient/node_modules
+SmartPresenceServer/.env
+SmartPresenceServer/node_modules
+
+
