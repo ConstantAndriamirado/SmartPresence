@@ -1,0 +1,139 @@
+// ======================================================
+//  Gestion de présence universitaire - Prisma Schema
+// ======================================================
+
+generator client {
+  provider = "prisma-client-js"
+  output   = "../genereted/prisma"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+// ======================================================
+// ENUMS
+// ======================================================
+
+enum Role {
+  admin
+  teacher
+  student
+}
+
+enum AttendanceStatus {
+  present
+  absent
+  late
+}
+
+// ======================================================
+// MODELS
+// ======================================================
+
+model User {
+  id            Int      @id @default(autoincrement())
+  full_name     String
+  email         String   @unique
+  password_hash String
+  role          Role
+  photo_url     String?
+  created_at    DateTime @default(now())
+  updated_at    DateTime @updatedAt
+
+  // Relations
+  courses        Course[]        @relation("TeacherCourses")
+  studentCourses StudentCourse[]
+  sessions       Session[]       @relation("TeacherSessions")
+  attendances    Attendance[]
+  notifications  Notification[]
+}
+
+model Department {
+  id          Int      @id @default(autoincrement())
+  name        String   @unique
+  description String?
+  courses     Course[]
+}
+
+model Course {
+  id          Int      @id @default(autoincrement())
+  name        String
+  code        String   @unique
+  description String?
+  created_at  DateTime @default(now())
+
+  // Foreign keys
+  department_id Int?
+  teacher_id    Int?
+
+  // Relations
+  department     Department?     @relation(fields: [department_id], references: [id])
+  teacher        User?           @relation("TeacherCourses", fields: [teacher_id], references: [id])
+  sessions       Session[]
+  studentCourses StudentCourse[]
+}
+
+model StudentCourse {
+  id          Int      @id @default(autoincrement())
+  student_id  Int
+  course_id   Int
+  enrolled_at DateTime @default(now())
+
+  student User   @relation(fields: [student_id], references: [id])
+  course  Course @relation(fields: [course_id], references: [id])
+
+  @@unique([student_id, course_id])
+}
+
+model Session {
+  id            Int      @id @default(autoincrement())
+  course_id     Int
+  teacher_id    Int?
+  session_date  DateTime
+  start_time    DateTime
+  end_time      DateTime
+  qr_code_token String?  @unique
+  latitude      Float?
+  longitude     Float?
+  created_at    DateTime @default(now())
+
+  course      Course       @relation(fields: [course_id], references: [id])
+  teacher     User?        @relation("TeacherSessions", fields: [teacher_id], references: [id])
+  attendances Attendance[]
+}
+
+model Attendance {
+  id         Int              @id @default(autoincrement())
+  session_id Int
+  student_id Int
+  status     AttendanceStatus @default(present)
+  selfie_url String?
+  latitude   Float?
+  longitude  Float?
+  scanned_at DateTime         @default(now())
+  verified   Boolean          @default(false)
+
+  session Session @relation(fields: [session_id], references: [id])
+  student User    @relation(fields: [student_id], references: [id])
+
+  @@unique([session_id, student_id])
+}
+
+model Notification {
+  id         Int      @id @default(autoincrement())
+  user_id    Int
+  title      String
+  message    String
+  is_read    Boolean  @default(false)
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id])
+}
+
+model Setting {
+  id    Int    @id @default(autoincrement())
+  key   String @unique
+  value String
+}
