@@ -1,13 +1,13 @@
 import express from 'express';
+import authRouter from './routes/auth.routes.js';
 
 const app = express();
 
 // Middleware pour parser le JSON
 app.use(express.json());
 
-// Route test
-app.get('/', (req, res) => {
-  res.send("Bienvenue sur l'API de gestion de présence !");
-});
+// Routes
+app.use('/api/auth', authRouter);
+
 
 export default app;
