@@ -2,7 +2,7 @@
 // Prisma config can read DATABASE_URL when this module is imported.
 // We use the lightweight `dotenv` package for this.
 import 'dotenv/config';
-import { defineConfig, env } from "prisma/config";
+import { defineConfig, env } from "@prisma/config";
 
 export default defineConfig({
   schema: "prisma/schema.prisma",
