@@ -11,9 +11,9 @@ router.get('/:id', authenticateToken, courseController.getCourseById);
 
 // TEACHER et ADMIN peuvent créer
 router.post(
-  '/',
+  '/create-course',
   authenticateToken,
-  authorizeRoles('TEACHER', 'ADMIN'),
+  authorizeRoles('teacher', 'admin'),
   courseController.createCourse
 );
 
@@ -22,3 +22,4 @@ router.put('/:id', authenticateToken, courseController.updateCourse);
 router.delete('/:id', authenticateToken, courseController.deleteCourse);
 
 export default router;
+

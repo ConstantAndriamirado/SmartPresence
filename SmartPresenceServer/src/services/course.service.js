@@ -2,13 +2,23 @@ import prisma from '../db/prismaClient.js';
 
 export const courseService = {
   async getAllCourses() {
-    return prisma.course.findMany({ include: { teacher: true } });
+    return prisma.course.findMany({
+      include: {
+        department: true,
+        teacher: { select: { id: true, full_name: true, email: true } },
+      },
+      orderBy: { created_at: 'desc' },
+    });
   },
 
   async getCourseById(id) {
     return prisma.course.findUnique({
       where: { id: Number(id) },
-      include: { teacher: true },
+      include: {
+        department: true,
+        teacher: { select: { id: true, full_name: true, email: true } },
+        sessions: true,
+      },
     });
   },
 
@@ -24,6 +34,9 @@ export const courseService = {
   },
 
   async deleteCourse(id) {
-    return prisma.course.delete({ where: { id: Number(id) } });
+    return prisma.course.delete({
+      where: { id: Number(id) },
+    });
   },
 };
+
