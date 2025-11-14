@@ -1,0 +1,86 @@
+import sessionService from "../services/session.service.js";
+import { buildQrPayload } from "../utils/qr.js";
+
+export const SessionController =  {
+  /**
+   * POST /sessions
+   * Créer une session
+   */
+  async create(req, res) {
+    try {
+      const session = await sessionService.createSession(req.body);
+      res.status(201).json(session);
+    } catch (error) {
+      console.error("Error creating session:", error);
+      res.status(500).json({ error: "Erreur lors de la création de la séance" });
+    }
+  },
+
+  /**
+   * GET /sessions/:id
+   */
+  async getOne(req, res) {
+    try {
+      const session = await sessionService.getSessionById(Number(req.params.id));
+      if (!session) return res.status(404).json({ error: "Séance introuvable" });
+      res.json(session);
+    } catch (error) {
+      res.status(500).json({ error: "Erreur lors de la récupération" });
+    }
+  },
+
+  /**
+   * GET /sessions/course/:courseId
+   * Récupérer toutes les séances d’un cours
+   */
+  async getByCourse(req, res) {
+    try {
+      const sessions = await sessionService.getCourseSessions(Number(req.params.courseId));
+      res.json(sessions);
+    } catch (error) {
+      res.status(500).json({ error: "Erreur lors de la récupération" });
+    }
+  },
+
+  /**
+   * GET /sessions/:id/qr
+   * Obtenir le payload pour générer un QR code
+   */
+  async getQr(req, res) {
+    try {
+      const sessionId = Number(req.params.id);
+      const session = await sessionService.getSessionQr(sessionId);
+
+      if (!session) {
+        return res.status(404).json({ error: "Séance introuvable" });
+      }
+
+      const payload = buildQrPayload(session.id, session.qr_code_token);
+      res.json(payload);
+
+    } catch (error) {
+      console.error("Error generating QR payload:", error);
+      res.status(500).json({ error: "Erreur lors de la génération du QR" });
+    }
+  },
+
+  /**
+   * PATCH /sessions/:id/qr/regenerate
+   * Permet au prof d'obtenir un nouveau QR token
+   */
+  async regenerateQr(req, res) {
+    try {
+      const sessionId = Number(req.params.id);
+      const session = await sessionService.regenerateQr(sessionId);
+
+      const payload = buildQrPayload(session.id, session.qr_code_token);
+      res.json(payload);
+
+    } catch (error) {
+      console.error("Error regenerating QR:", error);
+      res.status(500).json({ error: "Erreur lors de la régénération du QR" });
+    }
+  }
+}
+
+export default SessionController;
