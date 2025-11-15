@@ -195,6 +195,15 @@ exports.Prisma.SettingScalarFieldEnum = {
   value: 'value'
 };
 
+exports.Prisma.RefreshTokenScalarFieldEnum = {
+  id: 'id',
+  token: 'token',
+  user_id: 'user_id',
+  device: 'device',
+  expires_at: 'expires_at',
+  created_at: 'created_at'
+};
+
 exports.Prisma.SortOrder = {
   asc: 'asc',
   desc: 'desc'
@@ -229,7 +238,8 @@ exports.Prisma.ModelName = {
   Session: 'Session',
   Attendance: 'Attendance',
   Notification: 'Notification',
-  Setting: 'Setting'
+  Setting: 'Setting',
+  RefreshToken: 'RefreshToken'
 };
 
 /**
