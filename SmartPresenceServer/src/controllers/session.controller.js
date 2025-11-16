@@ -80,6 +80,30 @@ export const SessionController =  {
       console.error("Error regenerating QR:", error);
       res.status(500).json({ error: "Erreur lors de la régénération du QR" });
     }
+  },
+
+  // Edit session
+  async updateSession(req, res) {
+    try {
+      const sessionId = Number(req.params.id);
+      const updatedSession = await sessionService.updateSession(sessionId, req.body);
+      res.json(updatedSession);
+    } catch (error) {
+      console.error("Error updating session:", error);
+      res.status(500).json({ error: "Erreur lors de la mise à jour de la séance" });
+    }
+  },
+
+  // Delete session
+  async deleteSession(req, res) {
+    try {
+      const sessionId = Number(req.params.id);
+      await sessionService.deleteSession(sessionId);
+      res.json({ message: "Séance supprimée avec succès" });
+    } catch (error) {
+      console.error("Error deleting session:", error);
+      res.status(500).json({ error: "Erreur lors de la suppression de la séance" });
+    }
   }
 }
 
