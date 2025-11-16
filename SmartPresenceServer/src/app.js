@@ -3,6 +3,7 @@ import authRouter from './routes/auth.routes.js';
 import courseRoutes from './routes/course.routes.js';
 import userRoutes from './routes/user.routes.js';
 import sessionRoutes from './routes/session.routes.js';
+import attendanceRoutes from './routes/attendace.routes.js';
 
 const app = express();
 
@@ -16,6 +17,7 @@ app.use('/api/auth', authRouter);
 app.use('/api/courses', courseRoutes);
 app.use('/api/users', userRoutes);
 app.use('/api/sessions', sessionRoutes);
+app.use('/api/attendances', attendanceRoutes);
 
 
 export default app;
