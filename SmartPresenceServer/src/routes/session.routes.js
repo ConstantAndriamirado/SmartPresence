@@ -35,4 +35,20 @@ router.get(
   SessionController.getQr
 );
 
+// Edit session
+router.put(
+  'edit/:id',
+  authenticateToken,
+  authorizeRoles('teacher', 'admin'),
+  SessionController.updateSession
+);
+
+// Delete session
+router.delete(
+  'delete/:id',
+  authenticateToken,
+  authorizeRoles('admin'),
+  SessionController.deleteSession
+);
+
 export default router;

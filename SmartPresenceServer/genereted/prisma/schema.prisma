@@ -48,6 +48,7 @@ model User {
   sessions       Session[]       @relation("TeacherSessions")
   attendances    Attendance[]
   notifications  Notification[]
+  refreshTokens  RefreshToken[] // <-- ajout de la relation
 }
 
 model Department {
@@ -136,4 +137,19 @@ model Setting {
   id    Int    @id @default(autoincrement())
   key   String @unique
   value String
+}
+
+// ======================================================
+//  Table RefreshToken
+// ======================================================
+
+model RefreshToken {
+  id         Int      @id @default(autoincrement())
+  token      String   @unique
+  user_id    Int
+  device     String? // optionnel : info sur l’appareil ou navigateur
+  expires_at DateTime
+  created_at DateTime @default(now())
+
+  user User @relation(fields: [user_id], references: [id], onDelete: Cascade)
 }

@@ -66,6 +66,27 @@ class SessionService {
       data: { qr_code_token: newToken },
     });
   }
+
+  // Edit session
+  async updateSession(sessionId, data) {
+    return prisma.session.update({
+      where: { id: sessionId },
+      data: {
+        session_date: data.session_date,
+        start_time: data.start_time,
+        end_time: data.end_time,
+        latitude: data.latitude,
+        longitude: data.longitude,
+      },
+    });
+  }
+
+  // Delete session
+  async deleteSession(sessionId) {
+    return prisma.session.delete({
+      where: { id: sessionId },
+    });
+  }
 }
 
 export default new SessionService();

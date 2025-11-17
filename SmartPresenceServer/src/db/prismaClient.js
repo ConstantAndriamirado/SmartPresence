@@ -1,5 +1,4 @@
-
-import { PrismaClient } from "@prisma/client";
+import { PrismaClient } from "../../genereted/prisma/index.js";
 
 const prisma = new PrismaClient();
 
