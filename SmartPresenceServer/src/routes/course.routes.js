@@ -11,7 +11,7 @@ router.get('/:id', authenticateToken, courseController.getCourseById);
 
 // TEACHER et ADMIN peuvent créer
 router.post(
-  '/create-course',
+  '/create',
   authenticateToken,
   authorizeRoles('teacher', 'admin'),
   courseController.createCourse

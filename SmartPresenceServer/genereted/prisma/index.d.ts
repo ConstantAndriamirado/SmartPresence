@@ -4349,7 +4349,7 @@ export namespace Prisma {
     code: string
     description: string | null
     created_at: Date
-    department_id: number | null
+    department_id: number
     teacher_id: number | null
     _count: CourseCountAggregateOutputType | null
     _avg: CourseAvgAggregateOutputType | null
@@ -4452,7 +4452,7 @@ export namespace Prisma {
       code: string
       description: string | null
       created_at: Date
-      department_id: number | null
+      department_id: number
       teacher_id: number | null
     }, ExtArgs["result"]["course"]>
     composites: {}
@@ -12492,7 +12492,7 @@ export namespace Prisma {
     code?: StringFilter<"Course"> | string
     description?: StringNullableFilter<"Course"> | string | null
     created_at?: DateTimeFilter<"Course"> | Date | string
-    department_id?: IntNullableFilter<"Course"> | number | null
+    department_id?: IntFilter<"Course"> | number
     teacher_id?: IntNullableFilter<"Course"> | number | null
     department?: XOR<DepartmentNullableScalarRelationFilter, DepartmentWhereInput> | null
     teacher?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -12506,7 +12506,7 @@ export namespace Prisma {
     code?: SortOrder
     description?: SortOrderInput | SortOrder
     created_at?: SortOrder
-    department_id?: SortOrderInput | SortOrder
+    department_id?: SortOrder
     teacher_id?: SortOrderInput | SortOrder
     department?: DepartmentOrderByWithRelationInput
     teacher?: UserOrderByWithRelationInput
@@ -12523,7 +12523,7 @@ export namespace Prisma {
     name?: StringFilter<"Course"> | string
     description?: StringNullableFilter<"Course"> | string | null
     created_at?: DateTimeFilter<"Course"> | Date | string
-    department_id?: IntNullableFilter<"Course"> | number | null
+    department_id?: IntFilter<"Course"> | number
     teacher_id?: IntNullableFilter<"Course"> | number | null
     department?: XOR<DepartmentNullableScalarRelationFilter, DepartmentWhereInput> | null
     teacher?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
@@ -12537,7 +12537,7 @@ export namespace Prisma {
     code?: SortOrder
     description?: SortOrderInput | SortOrder
     created_at?: SortOrder
-    department_id?: SortOrderInput | SortOrder
+    department_id?: SortOrder
     teacher_id?: SortOrderInput | SortOrder
     _count?: CourseCountOrderByAggregateInput
     _avg?: CourseAvgOrderByAggregateInput
@@ -12555,7 +12555,7 @@ export namespace Prisma {
     code?: StringWithAggregatesFilter<"Course"> | string
     description?: StringNullableWithAggregatesFilter<"Course"> | string | null
     created_at?: DateTimeWithAggregatesFilter<"Course"> | Date | string
-    department_id?: IntNullableWithAggregatesFilter<"Course"> | number | null
+    department_id?: IntWithAggregatesFilter<"Course"> | number
     teacher_id?: IntNullableWithAggregatesFilter<"Course"> | number | null
   }
 
@@ -13110,7 +13110,7 @@ export namespace Prisma {
     code: string
     description?: string | null
     created_at?: Date | string
-    department_id?: number | null
+    department_id: number
     teacher_id?: number | null
     sessions?: SessionUncheckedCreateNestedManyWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
@@ -13133,7 +13133,7 @@ export namespace Prisma {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    department_id?: NullableIntFieldUpdateOperationsInput | number | null
+    department_id?: IntFieldUpdateOperationsInput | number
     teacher_id?: NullableIntFieldUpdateOperationsInput | number | null
     sessions?: SessionUncheckedUpdateManyWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
@@ -13145,7 +13145,7 @@ export namespace Prisma {
     code: string
     description?: string | null
     created_at?: Date | string
-    department_id?: number | null
+    department_id: number
     teacher_id?: number | null
   }
 
@@ -13162,7 +13162,7 @@ export namespace Prisma {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    department_id?: NullableIntFieldUpdateOperationsInput | number | null
+    department_id?: IntFieldUpdateOperationsInput | number
     teacher_id?: NullableIntFieldUpdateOperationsInput | number | null
   }
 
@@ -15060,7 +15060,7 @@ export namespace Prisma {
     code: string
     description?: string | null
     created_at?: Date | string
-    department_id?: number | null
+    department_id: number
     sessions?: SessionUncheckedCreateNestedManyWithoutCourseInput
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
   }
@@ -15237,7 +15237,7 @@ export namespace Prisma {
     code?: StringFilter<"Course"> | string
     description?: StringNullableFilter<"Course"> | string | null
     created_at?: DateTimeFilter<"Course"> | Date | string
-    department_id?: IntNullableFilter<"Course"> | number | null
+    department_id?: IntFilter<"Course"> | number
     teacher_id?: IntNullableFilter<"Course"> | number | null
   }
 
@@ -15689,7 +15689,7 @@ export namespace Prisma {
     code: string
     description?: string | null
     created_at?: Date | string
-    department_id?: number | null
+    department_id: number
     teacher_id?: number | null
     sessions?: SessionUncheckedCreateNestedManyWithoutCourseInput
   }
@@ -15768,7 +15768,7 @@ export namespace Prisma {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    department_id?: NullableIntFieldUpdateOperationsInput | number | null
+    department_id?: IntFieldUpdateOperationsInput | number
     teacher_id?: NullableIntFieldUpdateOperationsInput | number | null
     sessions?: SessionUncheckedUpdateManyWithoutCourseNestedInput
   }
@@ -15789,7 +15789,7 @@ export namespace Prisma {
     code: string
     description?: string | null
     created_at?: Date | string
-    department_id?: number | null
+    department_id: number
     teacher_id?: number | null
     studentCourses?: StudentCourseUncheckedCreateNestedManyWithoutCourseInput
   }
@@ -15893,7 +15893,7 @@ export namespace Prisma {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    department_id?: NullableIntFieldUpdateOperationsInput | number | null
+    department_id?: IntFieldUpdateOperationsInput | number
     teacher_id?: NullableIntFieldUpdateOperationsInput | number | null
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
   }
@@ -16262,7 +16262,7 @@ export namespace Prisma {
     code: string
     description?: string | null
     created_at?: Date | string
-    department_id?: number | null
+    department_id: number
   }
 
   export type StudentCourseCreateManyStudentInput = {
@@ -16326,7 +16326,7 @@ export namespace Prisma {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    department_id?: NullableIntFieldUpdateOperationsInput | number | null
+    department_id?: IntFieldUpdateOperationsInput | number
     sessions?: SessionUncheckedUpdateManyWithoutCourseNestedInput
     studentCourses?: StudentCourseUncheckedUpdateManyWithoutCourseNestedInput
   }
@@ -16337,7 +16337,7 @@ export namespace Prisma {
     code?: StringFieldUpdateOperationsInput | string
     description?: NullableStringFieldUpdateOperationsInput | string | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
-    department_id?: NullableIntFieldUpdateOperationsInput | number | null
+    department_id?: IntFieldUpdateOperationsInput | number
   }
 
   export type StudentCourseUpdateWithoutStudentInput = {
