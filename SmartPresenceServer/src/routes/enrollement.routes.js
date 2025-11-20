@@ -10,5 +10,7 @@ router.post("/create", authenticateToken, authorizeRoles("admin"), enrollmentCon
 router.get("/all", authenticateToken, authorizeRoles("admin"), enrollmentController.getAll);
 router.get("/:id", authenticateToken, authorizeRoles("admin"), enrollmentController.getOne);
 router.delete("/delete/:id", authenticateToken, authorizeRoles("admin"), enrollmentController.delete);
+router.get("/my-courses", authenticateToken, authorizeRoles("student"),enrollmentController.getMyCourses);
+
 
 export default router;

@@ -9,7 +9,11 @@ export const authorizeRoles = (...roles) => {
       return res.status(401).json({ error: 'Utilisateur non authentifié.' });
     }
 
+    // Log temporaire pour debug
+    console.log('[DEBUG authorizeRoles] roles attendus:', roles, '| role reçu:', req.user.role);
+
     if (!roles.includes(req.user.role)) {
+      console.log('[DEBUG authorizeRoles] Accès refusé pour role:', req.user.role);
       return res.status(403).json({ error: 'Accès interdit : rôle insuffisant.' });
     }
 

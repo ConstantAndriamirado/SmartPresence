@@ -41,6 +41,31 @@ class EnrollmentController {
       res.status(400).json({ error: error.message });
     }
   }
+
+  async getMyCourses(req, res) {
+  try {
+    const student_id = req.user.id;
+
+    const data = await enrollmentService.getCoursesByStudent(student_id);
+
+    const result = data.map(e => ({
+      course: {
+        ...e.course,
+        sessions: e.course.sessions.map(s => ({
+          id: s.id,
+          date: s.date,
+          attendance: s.attendance[0] || null
+        }))
+      }
+    }));
+
+    res.json(result);
+
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+}
+
 }
 
 export default new EnrollmentController();

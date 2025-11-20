@@ -115,6 +115,32 @@ class EnrollmentService {
       where: { id: Number(id) }
     });
   }
+
+  async getCoursesByStudent(student_id) {
+  return prisma.studentCourse.findMany({
+    where: { student_id: Number(student_id) },
+    include: {
+      course: {
+        include: {
+          department: true,
+          teacher: {
+            select: { id: true, full_name: true, email: true }
+          },
+          sessions: {
+            include: {
+              attendance: {
+                where: { student_id: Number(student_id) }
+              }
+            }
+          }
+        }
+      }
+    }
+  });
 }
+
+}
+
+
 
 export default new EnrollmentService();
