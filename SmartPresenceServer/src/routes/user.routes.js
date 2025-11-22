@@ -13,7 +13,8 @@ router.put('/me', authenticateToken, userController.updateProfile);
 router.get('/all', authenticateToken, authorizeRoles('admin'), userController.getAllUsers);
 router.get('/:id', authenticateToken, authorizeRoles('admin'), userController.getUserById);
 router.post('/create-user', authenticateToken, authorizeRoles('admin'), userController.createUser);
-router.put('/edit/:id', authenticateToken, authorizeRoles('admin'), userController.updateUser);
-router.delete('/delete/:id', authenticateToken, authorizeRoles('admin'), userController.deleteUser);
+// Use RESTful resource paths for update/delete (PUT/DELETE on /:id)
+router.put('/:id', authenticateToken, authorizeRoles('admin'), userController.updateUser);
+router.delete('/:id', authenticateToken, authorizeRoles('admin'), userController.deleteUser);
 
 export default router;

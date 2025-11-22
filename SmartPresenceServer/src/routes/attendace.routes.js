@@ -43,7 +43,7 @@ router.get(
 
 // UPDATE attendance
 router.put(
-  "edit/:id",
+  "/edit/:id",
   authenticateToken,
   authorizeRoles ("teacher", "admin"),
   (req, res) => attendanceController.update(req, res)
@@ -51,7 +51,7 @@ router.put(
 
 // DELETE attendance
 router.delete(
-  "delete/:id",
+  "/delete/:id",
   authenticateToken,
   authorizeRoles ("admin"),
   (req, res) => attendanceController.delete(req, res)

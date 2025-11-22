@@ -35,9 +35,17 @@ router.get(
   SessionController.getQr
 );
 
+// TEACHER : regenerate QR token for a session
+router.patch(
+  '/:id/qr/regenerate',
+  authenticateToken,
+  authorizeRoles('teacher', 'admin'),
+  SessionController.regenerateQr
+);
+
 // Edit session
 router.put(
-  'edit/:id',
+  '/edit/:id',
   authenticateToken,
   authorizeRoles('teacher', 'admin'),
   SessionController.updateSession
@@ -45,7 +53,7 @@ router.put(
 
 // Delete session
 router.delete(
-  'delete/:id',
+  '/delete/:id',
   authenticateToken,
   authorizeRoles('admin'),
   SessionController.deleteSession
