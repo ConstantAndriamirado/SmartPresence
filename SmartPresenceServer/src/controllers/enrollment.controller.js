@@ -44,20 +44,52 @@ class EnrollmentController {
 
   async getMyCourses(req, res) {
   try {
-    const student_id = req.user.id;
+    // Determine which student's courses to return:
+    // - if the requester is a student -> their own id
+    // - if the requester is an admin -> optionally use ?student_id= to fetch a student's courses
+    const requesterRole = String(req.user.role || '').toLowerCase();
+    let student_id = null;
+
+    if (requesterRole === 'student') {
+      student_id = req.user.id;
+    } else if (requesterRole === 'admin') {
+      if (!req.query.student_id) {
+        return res.status(400).json({ error: 'Pour un admin, préciser student_id en query param.' });
+      }
+      student_id = Number(req.query.student_id);
+    } else {
+      return res.status(403).json({ error: 'Accès interdit : rôle insuffisant.' });
+    }
 
     const data = await enrollmentService.getCoursesByStudent(student_id);
 
-    const result = data.map(e => ({
-      course: {
-        ...e.course,
-        sessions: e.course.sessions.map(s => ({
-          id: s.id,
-          date: s.date,
-          attendance: s.attendance[0] || null
-        }))
-      }
-    }));
+    const result = data.map(e => {
+      const course = e.course || {};
+
+      return {
+        enrollment_id: e.id,
+        enrolled_at: e.enrolled_at,
+        course: {
+          id: course.id,
+          name: course.name,
+          code: course.code,
+          description: course.description,
+          department: course.department || null,
+          teacher: course.teacher || null
+        },
+        sessions: (course.sessions || []).map(s => {
+          const att = (s.attendances && s.attendances[0]) || null;
+          return {
+            id: s.id,
+            session_date: s.session_date,
+            start_time: s.start_time,
+            end_time: s.end_time,
+            status: att ? att.status : null,
+            attendance: att
+          };
+        })
+      };
+    });
 
     res.json(result);
 

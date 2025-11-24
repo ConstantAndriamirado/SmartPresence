@@ -128,7 +128,7 @@ class EnrollmentService {
           },
           sessions: {
             include: {
-              attendance: {
+              attendances: {
                 where: { student_id: Number(student_id) }
               }
             }
