@@ -111,6 +111,16 @@ class AttendanceController {
   }
 }
 
+async getSessionPresenceStats(req, res) {
+  try {
+    const sessionId = Number(req.params.sessionId);
+    const stats = await attendanceService.getSessionPresenceStats(sessionId);
+    return res.json(stats);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+}
+
 }
 
 export default new AttendanceController();

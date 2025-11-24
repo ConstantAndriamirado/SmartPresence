@@ -64,5 +64,13 @@ router.get(
   attendanceController.getPresenceStatus
 );
 
+router.get(
+  "/session/:sessionId/stats",
+  authenticateToken,
+ 
+  attendanceController.getSessionPresenceStats
+);
+
+
 
 export default router;

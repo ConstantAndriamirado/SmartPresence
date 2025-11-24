@@ -190,6 +190,96 @@ class AttendanceService {
   };
 }
 
+async getSessionPresenceStats(sessionId) {
+  // Récupération session + cours + étudiants inscrits
+  const session = await prisma.session.findUnique({
+    where: { id: Number(sessionId) },
+    include: {
+      course: {
+        include: {
+          studentCourses: {
+            include: { student: true }
+          }
+        }
+      }
+    }
+  });
+
+  if (!session) {
+    throw new Error("Session not found");
+  }
+
+  const enrolledStudents = session.course.studentCourses.map(sc => sc.student);
+
+  const attendanceList = await prisma.attendance.findMany({
+    where: { session_id: Number(sessionId) },
+  });
+
+  // Maps
+  const attendanceMap = new Map();
+  attendanceList.forEach(a => attendanceMap.set(a.student_id, a));
+
+  let present = 0;
+  let late = 0;
+  let absentRecorded = 0;
+  let absentNoRecord = 0;
+
+  const detailed = [];
+
+  for (const student of enrolledStudents) {
+    const record = attendanceMap.get(student.id);
+
+    if (!record) {
+      absentNoRecord++;
+      detailed.push({
+        student_id: student.id,
+        full_name: student.full_name,
+        status: "absent_no_record"
+      });
+      continue;
+    }
+
+    if (record.status === "present") {
+      present++;
+    } else if (record.status === "late") {
+      late++;
+    } else if (record.status === "absent") {
+      absentRecorded++;
+    }
+
+    detailed.push({
+      student_id: student.id,
+      full_name: student.full_name,
+      status: record.status
+    });
+  }
+
+  const total = enrolledStudents.length;
+  const presentTotal = present + late;
+  const absenceTotal = absentRecorded + absentNoRecord;
+
+  const taux_presence = total > 0 ? Number(((presentTotal / total) * 100).toFixed(2)) : 0;
+  const taux_absence = total > 0 ? Number(((absenceTotal / total) * 100).toFixed(2)) : 0;
+
+  return {
+    session_id: session.id,
+    course: session.course.name,
+    total_students: total,
+    present,
+    late,
+    present_total: presentTotal,
+    absent_recorded: absentRecorded,
+    absent_no_record: absentNoRecord,
+    absence_total: absenceTotal,
+
+    taux_presence,
+    taux_absence,
+
+    detailed
+  };
+}
+
+
 }
 
 export default new AttendanceService();
