@@ -1,6 +1,5 @@
 /**
- * Middleware de rôle
- * Vérifie que l'utilisateur a un rôle autorisé
+ 
  * @param {...string} roles - liste des rôles autorisés
  */
 export const authorizeRoles = (...roles) => {
@@ -9,11 +8,12 @@ export const authorizeRoles = (...roles) => {
       return res.status(401).json({ error: 'Utilisateur non authentifié.' });
     }
 
-    // Log temporaire pour debug
-    console.log('[DEBUG authorizeRoles] roles attendus:', roles, '| role reçu:', req.user.role);
 
-    if (!roles.includes(req.user.role)) {
-      console.log('[DEBUG authorizeRoles] Accès refusé pour role:', req.user.role);
+    const userRole = String(req.user.role || '').toLowerCase();
+    const allowed = roles.map(r => String(r).toLowerCase());
+
+    if (!allowed.includes(userRole)) {
+      console.log('[DEBUG authorizeRoles] Accès refusé - rôle reçu:', req.user.role, 'attendus:', roles);
       return res.status(403).json({ error: 'Accès interdit : rôle insuffisant.' });
     }
 
