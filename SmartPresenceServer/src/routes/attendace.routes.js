@@ -60,13 +60,14 @@ router.delete(
 router.get(
   "/session/:sessionId/status",
   authenticateToken,
- 
+  authorizeRoles ("teacher", "admin"),
   attendanceController.getPresenceStatus
 );
 
 router.get(
   "/session/:sessionId/stats",
   authenticateToken,
+  authorizeRoles ("teacher", "admin"),
  
   attendanceController.getSessionPresenceStats
 );
