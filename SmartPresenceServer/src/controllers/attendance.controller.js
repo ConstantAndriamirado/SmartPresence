@@ -92,6 +92,25 @@ class AttendanceController {
       res.status(400).json({ error: err.message });
     }
   }
+
+  async getPresenceStatus(req, res) {
+  try {
+    const sessionId = Number(req.params.sessionId);
+
+    if (isNaN(sessionId)) {
+      return res.status(400).json({ error: "sessionId must be a number" });
+    }
+
+    const result = await attendanceService.getPresenceStatus(sessionId);
+
+    return res.json(result);
+
+  } catch (err) {
+    console.error("PresenceStatus Error:", err);
+    return res.status(400).json({ error: err.message });
+  }
+}
+
 }
 
 export default new AttendanceController();

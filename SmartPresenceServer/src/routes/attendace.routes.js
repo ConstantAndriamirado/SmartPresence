@@ -57,4 +57,12 @@ router.delete(
   (req, res) => attendanceController.delete(req, res)
 );
 
+router.get(
+  "/session/:sessionId/status",
+  authenticateToken,
+ 
+  attendanceController.getPresenceStatus
+);
+
+
 export default router;

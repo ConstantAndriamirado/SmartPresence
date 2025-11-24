@@ -116,6 +116,80 @@ class AttendanceService {
       where: { id: Number(id) }
     });
   }
+
+  async getPresenceStatus(sessionId) {
+  const session = await prisma.session.findUnique({
+    where: { id: sessionId },
+    include: {
+      course: {
+        include: {
+          studentCourses: {
+            include: {
+              student: true
+            }
+          }
+        }
+      }
+    }
+  });
+
+  if (!session) {
+    throw new Error("Session not found");
+  }
+
+  // Tous les étudiants inscrits
+  const enrolledStudents = session.course.studentCourses.map(s => s.student);
+
+  // Toutes les présences enregistrées
+  const attendanceList = await prisma.attendance.findMany({
+    where: { session_id: sessionId },
+    include: { student: true }
+  });
+
+  // Classification
+  const present = [];
+  const late = [];
+  const absentRecorded = [];
+  const absentNoRecord = [];
+
+  const attendanceMap = new Map();
+  attendanceList.forEach(a => attendanceMap.set(a.student_id, a));
+
+  // Parcourir chaque étudiant inscrit
+  for (const student of enrolledStudents) {
+    const record = attendanceMap.get(student.id);
+
+    if (!record) {
+      // Aucun enregistrement => absent total
+      absentNoRecord.push(student);
+      continue;
+    }
+
+    if (record.status === "present") {
+      present.push(student);
+    } else if (record.status === "late") {
+      late.push(student);
+    } else if (record.status === "absent") {
+      absentRecorded.push(student);
+    }
+  }
+
+  return {
+    session_id: sessionId,
+    course: session.course.name,
+
+    present_count: present.length,
+    late_count: late.length,
+    absent_recorded_count: absentRecorded.length,
+    absent_total_count: absentNoRecord.length,
+
+    present,
+    late,
+    absentRecorded,
+    absent_no_record: absentNoRecord
+  };
+}
+
 }
 
 export default new AttendanceService();
