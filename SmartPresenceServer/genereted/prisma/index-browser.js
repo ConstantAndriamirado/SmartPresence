@@ -165,7 +165,9 @@ exports.Prisma.SessionScalarFieldEnum = {
   qr_code_token: 'qr_code_token',
   latitude: 'latitude',
   longitude: 'longitude',
-  created_at: 'created_at'
+  created_at: 'created_at',
+  classroom: 'classroom',
+  group: 'group'
 };
 
 exports.Prisma.AttendanceScalarFieldEnum = {

@@ -18,6 +18,8 @@ class SessionService {
         latitude: data.latitude,
         longitude: data.longitude,
         qr_code_token: qrToken,
+        classroom: data.classroom,
+        group: data.group,
       },
     });
   }
@@ -77,6 +79,8 @@ class SessionService {
         end_time: data.end_time,
         latitude: data.latitude,
         longitude: data.longitude,
+        classroom: data.classroom,
+        group: data.group,
       },
     });
   }

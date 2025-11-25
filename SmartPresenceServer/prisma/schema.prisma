@@ -98,6 +98,8 @@ model Session {
   latitude       Float?
   longitude      Float?
   created_at     DateTime        @default(now())
+  classroom      String?        
+  group          String?
 
   course         Course          @relation(fields: [course_id], references: [id])
   teacher        User?           @relation("TeacherSessions", fields: [teacher_id], references: [id])
