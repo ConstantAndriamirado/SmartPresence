@@ -1,5 +1,6 @@
 
 import attendanceService from "../services/attendance.service.js";
+import PDFDocument from "pdfkit";
 
 class AttendanceController {
 
@@ -92,6 +93,88 @@ class AttendanceController {
       res.status(400).json({ error: err.message });
     }
   }
+
+  async getPresenceStatus(req, res) {
+  try {
+    const sessionId = Number(req.params.sessionId);
+
+    if (isNaN(sessionId)) {
+      return res.status(400).json({ error: "sessionId must be a number" });
+    }
+
+    const result = await attendanceService.getPresenceStatus(sessionId);
+
+    return res.json(result);
+
+  } catch (err) {
+    console.error("PresenceStatus Error:", err);
+    return res.status(400).json({ error: err.message });
+  }
+}
+
+async getSessionPresenceStats(req, res) {
+  try {
+    const sessionId = Number(req.params.sessionId);
+    const stats = await attendanceService.getSessionPresenceStats(sessionId);
+    return res.json(stats);
+  } catch (err) {
+    return res.status(400).json({ error: err.message });
+  }
+}
+
+async generateAttendancePdf(req, res) {
+    try {
+      const { sessionId } = req.params;
+
+      // Récupérer les statistiques
+      const stats = await attendanceService.getAttendanceStats(sessionId);
+
+      // Initialise le PDF
+      const doc = new PDFDocument();
+
+      res.setHeader("Content-Type", "application/pdf");
+      res.setHeader(
+        "Content-Disposition",
+        `attachment; filename=session-${sessionId}-attendance.pdf`
+      );
+
+      doc.pipe(res);
+
+      // --- HEADER DU PDF ---
+      doc.fontSize(20).text(`Rapport de présence - Session #${sessionId}`, { align: "center" });
+      doc.moveDown();
+
+      // --- STATISTIQUES ---
+      doc.fontSize(14).text(`Total étudiants : ${stats.total}`);
+      doc.text(`Présents : ${stats.present}`);
+      doc.text(`Absents : ${stats.absent}`);
+      doc.text(`En retard : ${stats.late}`);
+      doc.moveDown();
+
+      const presenceRate = stats.total > 0 
+        ? ((stats.present / stats.total) * 100).toFixed(2) 
+        : 0;
+
+      doc.fontSize(16).text(`Taux de présence : ${presenceRate}%`, { underline: true });
+      doc.moveDown();
+
+      // --- TABLEAU DES ÉTUDIANTS (optionnel mais utile) ---
+      doc.fontSize(14).text("Liste des étudiants :", { underline: true });
+      doc.moveDown(0.5);
+
+      stats.list.forEach(att => {
+        doc.fontSize(12).text(
+          `- ${att.student?.first_name} ${att.student?.last_name} : ${att.status}`
+        );
+      });
+
+      doc.end();
+    } catch (error) {
+      console.error(error);
+      return res.status(500).json({ error: "Erreur lors de la génération du PDF." });
+    }
+  }
+
 }
 
 export default new AttendanceController();

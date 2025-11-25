@@ -43,7 +43,7 @@ router.get(
 
 // UPDATE attendance
 router.put(
-  "edit/:id",
+  "/edit/:id",
   authenticateToken,
   authorizeRoles ("teacher", "admin"),
   (req, res) => attendanceController.update(req, res)
@@ -51,10 +51,35 @@ router.put(
 
 // DELETE attendance
 router.delete(
-  "delete/:id",
+  "/delete/:id",
   authenticateToken,
   authorizeRoles ("admin"),
   (req, res) => attendanceController.delete(req, res)
 );
+
+router.get(
+  "/session/:sessionId/status",
+  authenticateToken,
+  authorizeRoles ("teacher", "admin"),
+  attendanceController.getPresenceStatus
+);
+
+router.get(
+  "/session/:sessionId/stats",
+  authenticateToken,
+  authorizeRoles ("teacher", "admin"),
+ 
+  attendanceController.getSessionPresenceStats
+);
+
+
+router.get(
+  "/:sessionId/stats/pdf",
+  authenticateToken,
+
+  attendanceController.generateAttendancePdf
+);
+
+
 
 export default router;

@@ -1,0 +1,509 @@
+{
+  "openapi": "3.0.3",
+  "info": {
+    "title": "SmartPresence API",
+    "version": "1.0.0",
+    "description": "Comprehensive REST API for SmartPresence. This OpenAPI spec documents authentication, user management, courses, sessions, attendance marking, departments and enrollments. All endpoints that require authentication use Bearer tokens (JWT). Descriptions are written to be clear for both frontend and integrators."
+  },
+  "servers": [
+    {
+      "url": "http://localhost:3000",
+      "description": "Local development server (default port used in this project)"
+    }
+  ],
+  "components": {
+    "securitySchemes": {
+      "bearerAuth": {
+        "type": "http",
+        "scheme": "bearer",
+        "bearerFormat": "JWT"
+      }
+    },
+    "schemas": {
+      "ErrorResponse": {
+        "type": "object",
+        "properties": {
+          "error": { "type": "string", "description": "Human-readable error message" }
+        }
+      },
+      "User": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "full_name": { "type": "string", "description": "User full name" },
+          "email": { "type": "string", "format": "email" },
+          "role": { "type": "string", "enum": ["admin","teacher","student"] },
+          "photo_url": { "type": "string", "nullable": true },
+          "created_at": { "type": "string", "format": "date-time" },
+          "updated_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "AuthRegister": {
+        "type": "object",
+        "required": ["full_name", "email", "password", "role"],
+        "properties": {
+          "full_name": { "type": "string" },
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string", "description": "Plain-text password (will be hashed on server)" },
+          "role": { "type": "string", "enum": ["admin","teacher","student"] },
+          "photo_url": { "type": "string", "nullable": true }
+        }
+      },
+      "AuthLogin": {
+        "type": "object",
+        "required": ["email", "password"],
+        "properties": {
+          "email": { "type": "string", "format": "email" },
+          "password": { "type": "string" }
+        }
+      },
+      "TokenResponse": {
+        "type": "object",
+        "properties": {
+          "accessToken": { "type": "string" , "description": "JWT used in Authorization header"},
+          "refreshToken": { "type": "string" , "description": "Long-lived refresh token"},
+          "user": { "$ref": "#/components/schemas/User" }
+        }
+      },
+      "Course": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "code": { "type": "string" },
+          "description": { "type": "string", "nullable": true },
+          "department_id": { "type": "integer" },
+          "teacher_id": { "type": "integer", "nullable": true },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Session": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "course_id": { "type": "integer" },
+          "teacher_id": { "type": "integer", "nullable": true },
+          "session_date": { "type": "string", "format": "date-time" },
+          "start_time": { "type": "string", "format": "date-time" },
+          "end_time": { "type": "string", "format": "date-time" },
+          "qr_code_token": { "type": "string", "nullable": true },
+          "latitude": { "type": "number", "format": "float", "nullable": true },
+          "longitude": { "type": "number", "format": "float", "nullable": true },
+          "created_at": { "type": "string", "format": "date-time" }
+        }
+      },
+      "Attendance": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "session_id": { "type": "integer" },
+          "student_id": { "type": "integer" },
+          "status": { "type": "string", "enum": ["present","absent","late"] },
+          "selfie_url": { "type": "string", "nullable": true },
+          "latitude": { "type": "number", "format": "float", "nullable": true },
+          "longitude": { "type": "number", "format": "float", "nullable": true },
+          "scanned_at": { "type": "string", "format": "date-time" },
+          "verified": { "type": "boolean" }
+        }
+      },
+      "Department": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "name": { "type": "string" },
+          "description": { "type": "string", "nullable": true }
+        }
+      },
+      "Enrollment": {
+        "type": "object",
+        "properties": {
+          "id": { "type": "integer" },
+          "student_id": { "type": "integer" },
+          "course_id": { "type": "integer" },
+          "enrolled_at": { "type": "string", "format": "date-time" }
+        }
+      }
+    }
+  },
+  "security": [
+    {
+      "bearerAuth": []
+    }
+  ],
+  "paths": {
+    "/api/auth/register": {
+      "post": {
+        "summary": "Register a new user",
+        "description": "Create a new user account. Provide full_name, email, password and role. Password will be hashed. Returns the created user (without the password).",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AuthRegister" }
+            }
+          }
+        },
+        "responses": {
+          "201": { "description": "User created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } },
+          "400": { "description": "Invalid input", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/auth/login": {
+      "post": {
+        "summary": "Authenticate and obtain JWT",
+        "description": "Authenticate with email and password. Returns an accessToken (JWT) and optional refreshToken. Use the accessToken in Authorization: Bearer <token> for protected routes.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": { "$ref": "#/components/schemas/AuthLogin" }
+            }
+          }
+        },
+        "responses": {
+          "200": { "description": "Authenticated", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TokenResponse" } } } },
+          "401": { "description": "Invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/auth/refresh": {
+      "post": {
+        "summary": "Refresh access token",
+        "description": "Exchange a refresh token for a new access token (if the application uses refresh tokens). Send refresh token in request body.",
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": { "schema": { "type": "object", "properties": { "refreshToken": { "type": "string" } }, "required": ["refreshToken"] } }
+          }
+        },
+        "responses": {
+          "200": { "description": "New token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TokenResponse" } } } },
+          "400": { "description": "Invalid refresh token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/auth/logout": {
+      "post": {
+        "summary": "Logout current user",
+        "description": "Invalidate the refresh token for the current user (if applicable). Requires authentication.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": {
+          "200": { "description": "Logged out" },
+          "401": { "description": "Not authenticated", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
+        }
+      }
+    },
+    "/api/users/me": {
+      "get": {
+        "summary": "Get current user profile",
+        "description": "Returns profile information about the authenticated user.",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "User profile", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } }, "401": { "description": "Not authenticated" } }
+      },
+      "put": {
+        "summary": "Update current user profile",
+        "description": "Update fields for the authenticated user. Accepts full_name, email, password (will be hashed) and photo_url. Send only fields to update.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "full_name": { "type": "string" }, "email": { "type": "string", "format": "email" }, "password": { "type": "string" }, "photo_url": { "type": "string", "nullable": true } } } } } },
+        "responses": { "200": { "description": "Updated user", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } }, "400": { "description": "Invalid input" } }
+      }
+    },
+    "/api/users/all": {
+      "get": {
+        "summary": "List all users (admin only)",
+        "security": [{ "bearerAuth": [] }],
+        "description": "Return a list of all users. This route is reserved for administrators.",
+        "responses": { "200": { "description": "List of users", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/User" } } } } }, "403": { "description": "Forbidden" } }
+      }
+    },
+    "/api/users/{id}": {
+      "get": {
+        "summary": "Get user by ID (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric id of the user to fetch" }],
+        "responses": { "200": { "description": "User found", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } }, "404": { "description": "Not found" } }
+      },
+      "put": {
+        "summary": "Update a user (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Updated" }, "400": { "description": "Invalid data" } }
+      },
+      "delete": {
+        "summary": "Delete a user (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/users/create-user": {
+      "post": {
+        "summary": "Create a user (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthRegister" } } } },
+        "responses": { "201": { "description": "User created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } } }
+      }
+    },
+    "/api/courses/all": {
+      "get": {
+        "summary": "List all courses",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Array of courses", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Course" } } } } } }
+      }
+    },
+    "/api/courses/{id}": {
+      "get": {
+        "summary": "Get course by id",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Course", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Course" } } } }, "404": { "description": "Not found" } }
+      },
+      "put": {
+        "summary": "Update a course",
+        "description": "Update a course. Requires authentication. Teacher owners or admin can update.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Updated" }, "400": { "description": "Invalid data" } }
+      },
+      "delete": {
+        "summary": "Delete a course",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Deleted" }, "403": { "description": "Forbidden" } }
+      }
+    },
+    "/api/courses/create": {
+      "post": {
+        "summary": "Create a course",
+        "security": [{ "bearerAuth": [] }],
+        "description": "Create a course. Teacher or admin only. Provide name, code and optional description and department_id.",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "name": { "type": "string" }, "code": { "type": "string" }, "description": { "type": "string", "nullable": true }, "department_id": { "type": "integer" } }, "required": ["name","code"] } } } },
+        "responses": { "201": { "description": "Created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Course" } } } } }
+      }
+    },
+    "/api/sessions/create": {
+      "post": {
+        "summary": "Create a session",
+        "security": [{ "bearerAuth": [] }],
+        "description": "Create a session for a course. Teacher or admin only. Required fields: course_id, session_date, start_time, end_time. Optional: latitude, longitude.",
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "type": "object", "properties": { "course_id": { "type": "integer" }, "teacher_id": { "type": "integer" }, "session_date": { "type": "string", "format": "date-time" }, "start_time": { "type": "string", "format": "date-time" }, "end_time": { "type": "string", "format": "date-time" }, "latitude": { "type": "number", "format": "float" }, "longitude": { "type": "number", "format": "float" } }, "required": ["course_id","session_date","start_time","end_time"] } } } },
+        "responses": { "201": { "description": "Session created", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } } } }
+      }
+    },
+    "/api/sessions/course/{courseId}": {
+      "get": {
+        "summary": "Get sessions for a course",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Array of sessions", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Session" } } } } } }
+      }
+    },
+    "/api/sessions/details/{id}": {
+      "get": {
+        "summary": "Get session details",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Session details", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } } }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/sessions/{id}/qr": {
+      "get": {
+        "summary": "Get QR payload for session",
+        "security": [{ "bearerAuth": [] }],
+        "description": "Return the payload that can be encoded into a QR code to mark attendance. Teacher or admin only.",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "QR payload (JSON)", "content": { "application/json": { "schema": { "type": "object" } } } }, "404": { "description": "Not found" } }
+      }
+    },
+    "/api/sessions/{id}/qr/regenerate": {
+      "patch": {
+        "summary": "Regenerate QR token for a session (teacher/admin)",
+        "security": [{ "bearerAuth": [] }],
+        "description": "Generate a new QR token for the given session. The response returns the new QR payload that should be encoded in the QR code used by students to mark attendance.",
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session to regenerate the QR for" }],
+        "responses": {
+          "200": { "description": "New QR payload", "content": { "application/json": { "schema": { "type": "object", "example": { "sessionId": 123, "qr_code_token": "new-token-xyz" } } } } },
+          "403": { "description": "Forbidden" },
+          "404": { "description": "Session not found" }
+        }
+      }
+    },
+    "/api/sessions/edit/{id}": {
+      "put": {
+        "summary": "Edit session",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object", "properties": { "session_date": { "type": "string", "format": "date-time" }, "start_time": { "type": "string", "format": "date-time" }, "end_time": { "type": "string", "format": "date-time" }, "latitude": { "type": "number", "format": "float" }, "longitude": { "type": "number", "format": "float" } } } } } },
+        "responses": { "200": { "description": "Updated session" } }
+      }
+    },
+    "/api/sessions/delete/{id}": {
+      "delete": {
+        "summary": "Delete session",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/attendances/mark": {
+      "post": {
+        "summary": "Mark attendance (student)",
+        "description": "Students mark their attendance by sending session_id, optional qr_code_token, latitude, longitude and an optional selfie file. The endpoint accepts multipart/form-data for the selfie field.",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "multipart/form-data": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "session_id": { "type": "string", "description": "Session id (integer as string or number)" },
+                  "qr_code_token": { "type": "string", "description": "Token from QR payload (optional)" },
+                  "latitude": { "type": "string", "description": "Latitude as decimal string" },
+                  "longitude": { "type": "string", "description": "Longitude as decimal string" },
+                  "selfie": { "type": "string", "format": "binary", "description": "Optional image file sent as form-data (field name 'selfie')" }
+                },
+                "required": ["session_id", "latitude", "longitude"]
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Attendance recorded", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } }, "400": { "description": "Bad request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } }
+      }
+    },
+    "/api/attendances/session/{sessionId}": {
+      "get": {
+        "summary": "Get attendances for a session",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "sessionId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Array of attendances", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } } } }
+      }
+    },
+    "/api/attendances/student/{studentId}": {
+      "get": {
+        "summary": "Get attendance history for a student",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "studentId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Array of attendances", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } } } }
+      }
+    },
+    "/api/attendances/course/{courseId}": {
+      "get": {
+        "summary": "Get attendances for a course",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Array of attendances", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } } } }
+      }
+    },
+    "/api/attendances/edit/{id}": {
+      "put": {
+        "summary": "Update an attendance record",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Updated" }, "400": { "description": "Invalid data" } }
+      }
+    },
+    "/api/attendances/delete/{id}": {
+      "delete": {
+        "summary": "Delete an attendance record",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/departments/create": {
+      "post": {
+        "summary": "Create a department (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": { "required": true, "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } } },
+        "responses": { "201": { "description": "Created" } }
+      }
+    },
+    "/api/departments/all": {
+      "get": {
+        "summary": "List departments (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Array of departments", "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Department" } } } } } }
+      }
+    },
+    "/api/departments/{id}": {
+      "get": {
+        "summary": "Get department (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Department" } }
+      }
+    },
+    "/api/departments/edit/{id}": {
+      "put": {
+        "summary": "Edit department (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "requestBody": { "content": { "application/json": { "schema": { "type": "object" } } } },
+        "responses": { "200": { "description": "Updated" } }
+      }
+    },
+    "/api/departments/delete/{id}": {
+      "delete": {
+        "summary": "Delete department (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/enrollments/create": {
+      "post": {
+        "summary": "Enroll a student (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_id": { "type": "integer" },
+                  "course_id": { "type": "integer" }
+                },
+                "required": ["student_id", "course_id"]
+              }
+            }
+          }
+        },
+        "responses": { "201": { "description": "Enrolled" } }
+      }
+    },
+    "/api/enrollments/all": {
+      "get": {
+        "summary": "List enrollments (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Array of enrollments" } }
+      }
+    },
+    "/api/enrollments/{id}": {
+      "get": {
+        "summary": "Get enrollment (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Enrollment" } }
+      }
+    },
+    "/api/enrollments/delete/{id}": {
+      "delete": {
+        "summary": "Delete enrollment (admin)",
+        "security": [{ "bearerAuth": [] }],
+        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" } }],
+        "responses": { "200": { "description": "Deleted" } }
+      }
+    },
+    "/api/enrollments/my-courses": {
+      "get": {
+        "summary": "Get courses for authenticated student",
+        "security": [{ "bearerAuth": [] }],
+        "responses": { "200": { "description": "Array of courses" } }
+      }
+    }
+  }
+}

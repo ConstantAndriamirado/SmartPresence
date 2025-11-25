@@ -41,6 +41,48 @@ class EnrollmentController {
       res.status(400).json({ error: error.message });
     }
   }
+
+  async getMyCourses(req, res) {
+  try {
+    const student_id = req.user.id;
+
+    const data = await enrollmentService.getCoursesByStudent(student_id);
+
+    const result = data.map(e => {
+      const course = e.course || {};
+
+      return {
+        enrollment_id: e.id,
+        enrolled_at: e.enrolled_at,
+        course: {
+          id: course.id,
+          name: course.name,
+          code: course.code,
+          description: course.description,
+          department: course.department || null,
+          teacher: course.teacher || null
+        },
+        sessions: (course.sessions || []).map(s => {
+          const att = (s.attendances && s.attendances[0]) || null;
+          return {
+            id: s.id,
+            session_date: s.session_date,
+            start_time: s.start_time,
+            end_time: s.end_time,
+            status: att ? att.status : null,
+            attendance: att
+          };
+        })
+      };
+    });
+
+    res.json(result);
+
+  } catch (error) {
+    res.status(400).json({ error: error.message });
+  }
+}
+
 }
 
 export default new EnrollmentController();

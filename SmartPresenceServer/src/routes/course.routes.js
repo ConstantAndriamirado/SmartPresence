@@ -6,12 +6,12 @@ import { authorizeRoles } from '../middlewares/role.middleware.js';
 const router = express.Router();
 
 // Tous les utilisateurs connectés peuvent consulter
-router.get('/', authenticateToken, courseController.getCourses);
+router.get('/all', authenticateToken, courseController.getCourses);
 router.get('/:id', authenticateToken, courseController.getCourseById);
 
 // TEACHER et ADMIN peuvent créer
 router.post(
-  '/create-course',
+  '/create',
   authenticateToken,
   authorizeRoles('teacher', 'admin'),
   courseController.createCourse
