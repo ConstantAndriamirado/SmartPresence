@@ -6522,6 +6522,8 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     created_at: Date | null
+    classroom: string | null
+    group: string | null
   }
 
   export type SessionMaxAggregateOutputType = {
@@ -6535,6 +6537,8 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     created_at: Date | null
+    classroom: string | null
+    group: string | null
   }
 
   export type SessionCountAggregateOutputType = {
@@ -6548,6 +6552,8 @@ export namespace Prisma {
     latitude: number
     longitude: number
     created_at: number
+    classroom: number
+    group: number
     _all: number
   }
 
@@ -6579,6 +6585,8 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     created_at?: true
+    classroom?: true
+    group?: true
   }
 
   export type SessionMaxAggregateInputType = {
@@ -6592,6 +6600,8 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     created_at?: true
+    classroom?: true
+    group?: true
   }
 
   export type SessionCountAggregateInputType = {
@@ -6605,6 +6615,8 @@ export namespace Prisma {
     latitude?: true
     longitude?: true
     created_at?: true
+    classroom?: true
+    group?: true
     _all?: true
   }
 
@@ -6705,6 +6717,8 @@ export namespace Prisma {
     latitude: number | null
     longitude: number | null
     created_at: Date
+    classroom: string | null
+    group: string | null
     _count: SessionCountAggregateOutputType | null
     _avg: SessionAvgAggregateOutputType | null
     _sum: SessionSumAggregateOutputType | null
@@ -6737,6 +6751,8 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     created_at?: boolean
+    classroom?: boolean
+    group?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     teacher?: boolean | Session$teacherArgs<ExtArgs>
     attendances?: boolean | Session$attendancesArgs<ExtArgs>
@@ -6754,6 +6770,8 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     created_at?: boolean
+    classroom?: boolean
+    group?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     teacher?: boolean | Session$teacherArgs<ExtArgs>
   }, ExtArgs["result"]["session"]>
@@ -6769,6 +6787,8 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     created_at?: boolean
+    classroom?: boolean
+    group?: boolean
     course?: boolean | CourseDefaultArgs<ExtArgs>
     teacher?: boolean | Session$teacherArgs<ExtArgs>
   }, ExtArgs["result"]["session"]>
@@ -6784,9 +6804,11 @@ export namespace Prisma {
     latitude?: boolean
     longitude?: boolean
     created_at?: boolean
+    classroom?: boolean
+    group?: boolean
   }
 
-  export type SessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "course_id" | "teacher_id" | "session_date" | "start_time" | "end_time" | "qr_code_token" | "latitude" | "longitude" | "created_at", ExtArgs["result"]["session"]>
+  export type SessionOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "course_id" | "teacher_id" | "session_date" | "start_time" | "end_time" | "qr_code_token" | "latitude" | "longitude" | "created_at" | "classroom" | "group", ExtArgs["result"]["session"]>
   export type SessionInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     course?: boolean | CourseDefaultArgs<ExtArgs>
     teacher?: boolean | Session$teacherArgs<ExtArgs>
@@ -6820,6 +6842,8 @@ export namespace Prisma {
       latitude: number | null
       longitude: number | null
       created_at: Date
+      classroom: string | null
+      group: string | null
     }, ExtArgs["result"]["session"]>
     composites: {}
   }
@@ -7256,6 +7280,8 @@ export namespace Prisma {
     readonly latitude: FieldRef<"Session", 'Float'>
     readonly longitude: FieldRef<"Session", 'Float'>
     readonly created_at: FieldRef<"Session", 'DateTime'>
+    readonly classroom: FieldRef<"Session", 'String'>
+    readonly group: FieldRef<"Session", 'String'>
   }
     
 
@@ -12172,7 +12198,9 @@ export namespace Prisma {
     qr_code_token: 'qr_code_token',
     latitude: 'latitude',
     longitude: 'longitude',
-    created_at: 'created_at'
+    created_at: 'created_at',
+    classroom: 'classroom',
+    group: 'group'
   };
 
   export type SessionScalarFieldEnum = (typeof SessionScalarFieldEnum)[keyof typeof SessionScalarFieldEnum]
@@ -12629,6 +12657,8 @@ export namespace Prisma {
     latitude?: FloatNullableFilter<"Session"> | number | null
     longitude?: FloatNullableFilter<"Session"> | number | null
     created_at?: DateTimeFilter<"Session"> | Date | string
+    classroom?: StringNullableFilter<"Session"> | string | null
+    group?: StringNullableFilter<"Session"> | string | null
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     teacher?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     attendances?: AttendanceListRelationFilter
@@ -12645,6 +12675,8 @@ export namespace Prisma {
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     created_at?: SortOrder
+    classroom?: SortOrderInput | SortOrder
+    group?: SortOrderInput | SortOrder
     course?: CourseOrderByWithRelationInput
     teacher?: UserOrderByWithRelationInput
     attendances?: AttendanceOrderByRelationAggregateInput
@@ -12664,6 +12696,8 @@ export namespace Prisma {
     latitude?: FloatNullableFilter<"Session"> | number | null
     longitude?: FloatNullableFilter<"Session"> | number | null
     created_at?: DateTimeFilter<"Session"> | Date | string
+    classroom?: StringNullableFilter<"Session"> | string | null
+    group?: StringNullableFilter<"Session"> | string | null
     course?: XOR<CourseScalarRelationFilter, CourseWhereInput>
     teacher?: XOR<UserNullableScalarRelationFilter, UserWhereInput> | null
     attendances?: AttendanceListRelationFilter
@@ -12680,6 +12714,8 @@ export namespace Prisma {
     latitude?: SortOrderInput | SortOrder
     longitude?: SortOrderInput | SortOrder
     created_at?: SortOrder
+    classroom?: SortOrderInput | SortOrder
+    group?: SortOrderInput | SortOrder
     _count?: SessionCountOrderByAggregateInput
     _avg?: SessionAvgOrderByAggregateInput
     _max?: SessionMaxOrderByAggregateInput
@@ -12701,6 +12737,8 @@ export namespace Prisma {
     latitude?: FloatNullableWithAggregatesFilter<"Session"> | number | null
     longitude?: FloatNullableWithAggregatesFilter<"Session"> | number | null
     created_at?: DateTimeWithAggregatesFilter<"Session"> | Date | string
+    classroom?: StringNullableWithAggregatesFilter<"Session"> | string | null
+    group?: StringNullableWithAggregatesFilter<"Session"> | string | null
   }
 
   export type AttendanceWhereInput = {
@@ -13218,6 +13256,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     course: CourseCreateNestedOneWithoutSessionsInput
     teacher?: UserCreateNestedOneWithoutSessionsInput
     attendances?: AttendanceCreateNestedManyWithoutSessionInput
@@ -13234,6 +13274,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     attendances?: AttendanceUncheckedCreateNestedManyWithoutSessionInput
   }
 
@@ -13245,6 +13287,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     course?: CourseUpdateOneRequiredWithoutSessionsNestedInput
     teacher?: UserUpdateOneWithoutSessionsNestedInput
     attendances?: AttendanceUpdateManyWithoutSessionNestedInput
@@ -13261,6 +13305,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     attendances?: AttendanceUncheckedUpdateManyWithoutSessionNestedInput
   }
 
@@ -13275,6 +13321,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
   }
 
   export type SessionUpdateManyMutationInput = {
@@ -13285,6 +13333,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type SessionUncheckedUpdateManyInput = {
@@ -13298,6 +13348,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AttendanceCreateInput = {
@@ -13952,6 +14004,8 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     created_at?: SortOrder
+    classroom?: SortOrder
+    group?: SortOrder
   }
 
   export type SessionAvgOrderByAggregateInput = {
@@ -13973,6 +14027,8 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     created_at?: SortOrder
+    classroom?: SortOrder
+    group?: SortOrder
   }
 
   export type SessionMinOrderByAggregateInput = {
@@ -13986,6 +14042,8 @@ export namespace Prisma {
     latitude?: SortOrder
     longitude?: SortOrder
     created_at?: SortOrder
+    classroom?: SortOrder
+    group?: SortOrder
   }
 
   export type SessionSumOrderByAggregateInput = {
@@ -15104,6 +15162,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     course: CourseCreateNestedOneWithoutSessionsInput
     attendances?: AttendanceCreateNestedManyWithoutSessionInput
   }
@@ -15118,6 +15178,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     attendances?: AttendanceUncheckedCreateNestedManyWithoutSessionInput
   }
 
@@ -15297,6 +15359,8 @@ export namespace Prisma {
     latitude?: FloatNullableFilter<"Session"> | number | null
     longitude?: FloatNullableFilter<"Session"> | number | null
     created_at?: DateTimeFilter<"Session"> | Date | string
+    classroom?: StringNullableFilter<"Session"> | string | null
+    group?: StringNullableFilter<"Session"> | string | null
   }
 
   export type AttendanceUpsertWithWhereUniqueWithoutStudentInput = {
@@ -15493,6 +15557,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     teacher?: UserCreateNestedOneWithoutSessionsInput
     attendances?: AttendanceCreateNestedManyWithoutSessionInput
   }
@@ -15507,6 +15573,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     attendances?: AttendanceUncheckedCreateNestedManyWithoutSessionInput
   }
 
@@ -15964,6 +16032,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
     course: CourseCreateNestedOneWithoutSessionsInput
     teacher?: UserCreateNestedOneWithoutSessionsInput
   }
@@ -15979,6 +16049,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
   }
 
   export type SessionCreateOrConnectWithoutAttendancesInput = {
@@ -16041,6 +16113,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     course?: CourseUpdateOneRequiredWithoutSessionsNestedInput
     teacher?: UserUpdateOneWithoutSessionsNestedInput
   }
@@ -16056,6 +16130,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type UserUpsertWithoutAttendancesInput = {
@@ -16281,6 +16357,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
   }
 
   export type AttendanceCreateManyStudentInput = {
@@ -16365,6 +16443,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     course?: CourseUpdateOneRequiredWithoutSessionsNestedInput
     attendances?: AttendanceUpdateManyWithoutSessionNestedInput
   }
@@ -16379,6 +16459,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     attendances?: AttendanceUncheckedUpdateManyWithoutSessionNestedInput
   }
 
@@ -16392,6 +16474,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type AttendanceUpdateWithoutStudentInput = {
@@ -16521,6 +16605,8 @@ export namespace Prisma {
     latitude?: number | null
     longitude?: number | null
     created_at?: Date | string
+    classroom?: string | null
+    group?: string | null
   }
 
   export type StudentCourseCreateManyCourseInput = {
@@ -16537,6 +16623,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     teacher?: UserUpdateOneWithoutSessionsNestedInput
     attendances?: AttendanceUpdateManyWithoutSessionNestedInput
   }
@@ -16551,6 +16639,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
     attendances?: AttendanceUncheckedUpdateManyWithoutSessionNestedInput
   }
 
@@ -16564,6 +16654,8 @@ export namespace Prisma {
     latitude?: NullableFloatFieldUpdateOperationsInput | number | null
     longitude?: NullableFloatFieldUpdateOperationsInput | number | null
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
+    classroom?: NullableStringFieldUpdateOperationsInput | string | null
+    group?: NullableStringFieldUpdateOperationsInput | string | null
   }
 
   export type StudentCourseUpdateWithoutCourseInput = {
