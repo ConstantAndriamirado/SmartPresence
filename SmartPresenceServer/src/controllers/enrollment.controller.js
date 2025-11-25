@@ -44,22 +44,7 @@ class EnrollmentController {
 
   async getMyCourses(req, res) {
   try {
-    // Determine which student's courses to return:
-    // - if the requester is a student -> their own id
-    // - if the requester is an admin -> optionally use ?student_id= to fetch a student's courses
-    const requesterRole = String(req.user.role || '').toLowerCase();
-    let student_id = null;
-
-    if (requesterRole === 'student') {
-      student_id = req.user.id;
-    } else if (requesterRole === 'admin') {
-      if (!req.query.student_id) {
-        return res.status(400).json({ error: 'Pour un admin, préciser student_id en query param.' });
-      }
-      student_id = Number(req.query.student_id);
-    } else {
-      return res.status(403).json({ error: 'Accès interdit : rôle insuffisant.' });
-    }
+    const student_id = req.user.id;
 
     const data = await enrollmentService.getCoursesByStudent(student_id);
 
