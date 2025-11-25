@@ -279,6 +279,23 @@ async getSessionPresenceStats(sessionId) {
   };
 }
 
+  async getAttendanceStats(sessionId) {
+    const all = await prisma.attendance.findMany({
+      where: { session_id: Number(sessionId) },
+      include: {
+        student: true,
+      }
+    });
+
+    return {
+      total: all.length,
+      present: all.filter(a => a.status === "PRESENT").length,
+      absent: all.filter(a => a.status === "ABSENT").length,
+      late: all.filter(a => a.status === "LATE").length,
+      list: all
+    };
+  }
+
 
 }
 

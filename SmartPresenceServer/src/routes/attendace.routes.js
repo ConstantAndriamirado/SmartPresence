@@ -73,5 +73,13 @@ router.get(
 );
 
 
+router.get(
+  "/:sessionId/stats/pdf",
+  authenticateToken,
+
+  attendanceController.generateAttendancePdf
+);
+
+
 
 export default router;
