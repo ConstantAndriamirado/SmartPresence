@@ -1,26 +1,38 @@
-# SmartPresence Server
+# Système de gestion de présence par QR Code et géolocalisation
 
-This service provides the backend API for SmartPresence. API documentation is available via Swagger UI at:
+## Description
+Ce projet a pour objectif de développer une application web permettant de gérer automatiquement la présence des étudiants à l’université. 
+Le système repose sur l’utilisation de **QR codes dynamiques**, de la **géolocalisation**, et d’un **selfie de vérification (liveness check)** afin de garantir que chaque présence enregistrée soit authentique et fiable.
 
-- http://localhost:4000/api-docs
+## Objectifs
+- Automatiser et sécuriser l’enregistrement de la présence des étudiants. 
+- Éviter les fraudes telles que le prêt de téléphone entre étudiants. 
+- Fournir une interface intuitive pour les enseignants, étudiants et administrateurs. 
+- Générer des statistiques précises sur la fréquentation et l’assiduité.
 
-What I changed in this branch:
+## Rôles des utilisateurs
+- **Étudiant** : scanner le QR code du cours, valider sa présence par selfie et consulter son historique. 
+- **Enseignant** : générer les QR codes, visualiser les présences en temps réel et signaler les anomalies. 
+- **Administrateur** : gérer les utilisateurs, les cours, les statistiques et assurer la supervision générale du système.
 
-- Added a comprehensive OpenAPI specification at `src/docs/openapi.json` describing available endpoints, schemas and security.
-- Registered Swagger UI at the `/api-docs` route so you can browse and try endpoints interactively.
-- Added `swagger-ui-express` to `package.json` dependencies.
+## Fonctionnalités principales
+- Scan de QR code dynamique pour chaque séance. 
+- Validation de la présence avec géolocalisation. 
+- Vérification par selfie instantané (liveness). 
+- Tableau de bord pour les enseignants et l’administration. 
+- Gestion des utilisateurs et des cours. 
 
-Quick start (development):
+## Sécurité et confidentialité
+Les données de géolocalisation et les photos sont utilisées uniquement à des fins de vérification de présence. 
+Elles sont **stockées temporairement** et **supprimées automatiquement** après vérification afin de respecter la vie privée des utilisateurs.
 
-```fish
-# from SmartPresenceServer/
+## Technologies envisagées
+- **Frontend** : React.js / Vite 
+- **Backend** : Node.js / Express.js 
+- **Base de données** : MySQL ou PG
+- **Authentification** : JWT ou Session 
+- **Géolocalisation et QR code** : APIs natives et bibliothèques open source 
 
-npm install
-npm run dev
-```
+---
 
-Open `http://localhost:4000/api-docs` in your browser to view the API documentation.
-
-Notes:
-- The OpenAPI file documents the routes found in `src/routes/*`. If you add new routes, please update `src/docs/openapi.json` accordingly.
-- The server reads the OpenAPI file at startup; if it cannot parse the file the UI will not be available but the rest of the app will continue running.
+> Ce projet vise à moderniser la gestion des présences universitaires grâce à une approche intelligente, sécurisée et adaptée au contexte académique.
