@@ -4,7 +4,9 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../genereted/prisma"
+  // Use the binary engine so `new PrismaClient()` works without an
+  // `adapter` or `accelerateUrl` being provided to the constructor.
+  engineType = "binary"
 }
 
 datasource db {
