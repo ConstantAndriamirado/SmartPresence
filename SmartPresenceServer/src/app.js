@@ -6,6 +6,7 @@ import sessionRoutes from './routes/session.routes.js';
 import attendanceRoutes from './routes/attendace.routes.js';
 import departmentRoutes from './routes/department.routes.js';
 import enrollmentRoutes from './routes/enrollement.routes.js';
+import dashboardRoutes from './routes/dashboard.routes.js';
 import swaggerUi from 'swagger-ui-express';
 import fs from 'fs';
 
@@ -34,6 +35,7 @@ app.use('/api/sessions', sessionRoutes);
 app.use('/api/attendances', attendanceRoutes);
 app.use('/api/departments', departmentRoutes);
 app.use('/api/enrollments', enrollmentRoutes);
+app.use('/api/dashboard', dashboardRoutes);
 
 // Swagger UI - interactive API docs
 if (openapiSpec && Object.keys(openapiSpec).length) {
