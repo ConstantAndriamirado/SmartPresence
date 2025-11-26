@@ -3,8 +3,9 @@
 // ======================================================
 
 generator client {
-  provider = "prisma-client-js"
-  output   = "../genereted/prisma"
+  provider   = "prisma-client-js"
+  output     = "../genereted/prisma"
+  engineType = "binary"
 }
 
 datasource db {
