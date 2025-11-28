@@ -94,28 +94,21 @@ class AttendanceService {
 
   // 8. Notification au teacher
   if (session.teacher_id) {
-    await notificationService.create({
-      user_id: session.teacher_id,
-      title: "Nouvelle présence",
-      message: `L'étudiant ID ${student_id} a marqué sa présence pour le cours "${session.course.title}"`,
-      type: "attendance_marked",
-      metadata: {
-        session_id,
-        student_id
-      }
-    });
+    await notificationService.sendNotification(
+      session.teacher_id,
+      "Nouvelle présence",
+      `L'étudiant ID ${student_id} a marqué sa présence pour le cours "${session.course.title}"`,
+      "attendance_marked"
+    );
   }
 
   // 9. Notification à l'étudiant
-  await notificationService.create({
-    user_id: student_id,
-    title: "Présence enregistrée",
-    message: `Votre présence au cours "${session.course.title}" a été enregistrée`,
-    type: "attendance_success",
-    metadata: {
-      session_id
-    }
-  });
+  await notificationService.sendNotification(
+    student_id,
+    "Présence enregistrée",
+    `Votre présence au cours "${session.course.title}" a été enregistrée`,
+    "attendance_success"
+  );
 
   return attendance;
 }
