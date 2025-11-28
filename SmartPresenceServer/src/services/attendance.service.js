@@ -17,6 +17,11 @@ class AttendanceService {
     }
   });
 
+  // Récupérer les infos de l'étudiant
+  const student = await prisma.user.findUnique({
+    where: { id: student_id }
+  });
+
   if (!session) throw new Error("Session not found");
 
   // 2. Vérifier si la session est active
@@ -97,7 +102,7 @@ class AttendanceService {
     await notificationService.sendNotification(
       session.teacher_id,
       "Nouvelle présence",
-      `L'étudiant ID ${student_id} a marqué sa présence pour le cours "${session.course.title}"`,
+      `${student.full_name} a marqué sa présence pour le cours "${session.course.name}"`,
       "attendance_marked"
     );
   }
@@ -106,7 +111,7 @@ class AttendanceService {
   await notificationService.sendNotification(
     student_id,
     "Présence enregistrée",
-    `Votre présence au cours "${session.course.title}" a été enregistrée`,
+    `Votre présence au cours "${session.course.name}" a été enregistrée`,
     "attendance_success"
   );
 
