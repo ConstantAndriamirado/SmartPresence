@@ -1,10 +1,9 @@
 import 'dotenv/config';
-import 'dotenv/config';
-// Use the published client package and pass a Postgres driver adapter factory
-// so the runtime has a compatible driver adapter (required for engine type
-// "client").
-import { PrismaClient } from '@prisma/client';
+// Use default import for CommonJS package compatibility with ESM runtime
+import pkg from '@prisma/client';
 import { PrismaPg } from '@prisma/adapter-pg';
+
+const { PrismaClient } = pkg;
 
 const databaseUrl = process.env.DATABASE_URL || '';
 // Create the adapter factory using the connection string. The factory will

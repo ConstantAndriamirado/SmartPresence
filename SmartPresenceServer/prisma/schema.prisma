@@ -4,14 +4,12 @@
 
 generator client {
   provider = "prisma-client-js"
-  // Use the binary engine so `new PrismaClient()` works without an
-  // `adapter` or `accelerateUrl` being provided to the constructor.
-  engineType = "binary"
 }
 
 datasource db {
   provider = "postgresql"
 }
+// Prisma 7: connection URL is provided via `prisma.config.ts` (see project file)
 
 // ======================================================
 // ENUMS
