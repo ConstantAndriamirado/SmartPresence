@@ -23,6 +23,17 @@ class NotificationController {
     }
   }
 
+  async deleteById(req, res) {
+    try {
+      await notificationService.deleteById(
+        Number(req.params.id),
+        req.user.id
+      );
+      res.json({ message: "Notification deleted" });
+    } catch (err) {
+      res.status(400).json({ error: err.message });
+    }
+  }
   async clearAll(req, res) {
     try {
       await notificationService.clearAll(req.user.id);
