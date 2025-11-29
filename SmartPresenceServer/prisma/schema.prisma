@@ -4,12 +4,12 @@
 
 generator client {
   provider = "prisma-client-js"
-  output   = "../genereted/prisma"
 }
 
 datasource db {
   provider = "postgresql"
 }
+// Prisma 7: connection URL is provided via `prisma.config.ts` (see project file)
 
 // ======================================================
 // ENUMS
@@ -104,6 +104,7 @@ model Session {
   course         Course          @relation(fields: [course_id], references: [id])
   teacher        User?           @relation("TeacherSessions", fields: [teacher_id], references: [id])
   attendances    Attendance[]
+  notifications  Notification[]
 }
 
 model Attendance {
@@ -124,15 +125,19 @@ model Attendance {
 }
 
 model Notification {
-  id         Int       @id @default(autoincrement())
-  user_id    Int
-  title      String
-  message    String
-  is_read    Boolean   @default(false)
-  created_at DateTime  @default(now())
+  id          Int       @id @default(autoincrement())
+  user_id     Int
+  session_id  Int?
+  title       String
+  message     String
+  type        String    // "attendance", "course", "session", etc.
+  is_read     Boolean   @default(false)
+  created_at  DateTime  @default(now())
 
-  user       User      @relation(fields: [user_id], references: [id])
+  user        User      @relation(fields: [user_id], references: [id])
+  session     Session?  @relation(fields: [session_id], references: [id])
 }
+
 
 model Setting {
   id    Int    @id @default(autoincrement())

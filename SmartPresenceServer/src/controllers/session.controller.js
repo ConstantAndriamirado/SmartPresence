@@ -98,8 +98,9 @@ export const SessionController =  {
   async deleteSession(req, res) {
     try {
       const sessionId = Number(req.params.id);
-      await sessionService.deleteSession(sessionId);
-      res.json({ message: "Séance supprimée avec succès" });
+      const deletedByUserId = req.user?.id; // Récupérer l'ID de l'utilisateur authentifié
+      const result = await sessionService.deleteSession(sessionId, deletedByUserId);
+      res.json(result);
     } catch (error) {
       console.error("Error deleting session:", error);
       res.status(500).json({ error: "Erreur lors de la suppression de la séance" });

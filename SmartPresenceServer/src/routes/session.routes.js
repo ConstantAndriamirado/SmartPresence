@@ -55,7 +55,7 @@ router.put(
 router.delete(
   '/delete/:id',
   authenticateToken,
-  authorizeRoles('admin'),
+  authorizeRoles('admin' , 'teacher'),
   SessionController.deleteSession
 );
 

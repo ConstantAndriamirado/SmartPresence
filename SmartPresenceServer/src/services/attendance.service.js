@@ -1,97 +1,123 @@
-// services/attendance.service.js
+
 import prisma from "../db/prismaClient.js";
 import { calculateDistance } from "../utils/geo.js";
 import { uploadSelfie } from "../utils/storage.js";
-
+import notificationService from "./notification.service.js";
 class AttendanceService {
 
   // Marquer la présence via QR + selfie + GPS
    async markAttendance({ session_id, student_id, latitude, longitude, qr_code_token, selfieBuffer }) {
 
-    // 1. Vérifier existence session
-    const session = await prisma.session.findUnique({
-      where: { id: session_id }
-    });
-
-    if (!session) {
-      throw new Error("Session not found");
+  // 1. Vérifier existence session
+  const session = await prisma.session.findUnique({
+    where: { id: session_id },
+    include: {
+      teacher: true,
+      course: true
     }
+  });
 
-    // 2. Vérifier si la session est active
-    const now = new Date();
-    if (now < session.start_time || now > session.end_time) {
-      throw new Error("Session is not currently active");
-    }
+  // Récupérer les infos de l'étudiant
+  const student = await prisma.user.findUnique({
+    where: { id: student_id }
+  });
 
-    // 3. Vérifier QR code
-    if (session.qr_code_token !== qr_code_token) {
-      throw new Error("Invalid QR code");
-    }
+  if (!session) throw new Error("Session not found");
 
-    // 4. Vérifier si l’étudiant est inscrit au cours
-    const enrollment = await prisma.studentCourse.findUnique({
-      where: {
-        student_id_course_id: {
-          student_id,
-          course_id: session.course_id
-        }
-      }
-    });
-
-    if (!enrollment) {
-      throw new Error("You are not enrolled in this course");
-    }
-
-    // 5. Vérification de distance
-    if (!session.latitude || !session.longitude) {
-      throw new Error("Session location not configured");
-    }
-
-    const distance = calculateDistance(
-      session.latitude,
-      session.longitude,
-      latitude,
-      longitude
-    );
-
-    if (distance > 100) {
-      throw new Error("You are too far from the class location");
-    }
-
-    // 6. Upload selfie si fourni
-    let selfie_url = null;
-    if (selfieBuffer) {
-      selfie_url = await uploadSelfie(selfieBuffer);
-    }
-
-    // 7. Marquer ou mettre à jour présence
-    const attendance = await prisma.attendance.upsert({
-      where: {
-        session_id_student_id: {
-          session_id,
-          student_id
-        }
-      },
-      update: {
-        selfie_url,
-        latitude,
-        longitude,
-        verified: true,  // <- vérification automatique
-        status: "present"
-      },
-      create: {
-        session_id,
-        student_id,
-        selfie_url,
-        latitude,
-        longitude,
-        verified: true,
-        status: "present"
-      }
-    });
-
-    return attendance;
+  // 2. Vérifier si la session est active
+  const now = new Date();
+  if (now < session.start_time || now > session.end_time) {
+    throw new Error("Session is not currently active");
   }
+
+  // 3. Vérifier QR code
+  if (session.qr_code_token !== qr_code_token) {
+    throw new Error("Invalid QR code");
+  }
+
+  // 4. Vérifier si étudiant inscrit
+  const enrollment = await prisma.studentCourse.findUnique({
+    where: {
+      student_id_course_id: {
+        student_id,
+        course_id: session.course_id
+      }
+    }
+  });
+
+  if (!enrollment) {
+    throw new Error("You are not enrolled in this course");
+  }
+
+  // 5. Vérification localisation
+  if (!session.latitude || !session.longitude) {
+    throw new Error("Session location not configured");
+  }
+
+  const distance = calculateDistance(
+    session.latitude,
+    session.longitude,
+    latitude,
+    longitude
+  );
+
+  if (distance > 100) {
+    throw new Error("You are too far from the class location");
+  }
+
+  // 6. Upload selfie si fourni
+  let selfie_url = null;
+  if (selfieBuffer) {
+    selfie_url = await uploadSelfie(selfieBuffer);
+  }
+
+  // 7. Marquer présence
+  const attendance = await prisma.attendance.upsert({
+    where: {
+      session_id_student_id: {
+        session_id,
+        student_id
+      }
+    },
+    update: {
+      selfie_url,
+      latitude,
+      longitude,
+      verified: true,
+      status: "present"
+    },
+    create: {
+      session_id,
+      student_id,
+      selfie_url,
+      latitude,
+      longitude,
+      verified: true,
+      status: "present"
+    }
+  });
+
+  // 8. Notification au teacher
+  if (session.teacher_id) {
+    await notificationService.sendNotification(
+      session.teacher_id,
+      "Nouvelle présence",
+      `${student.full_name} a marqué sa présence pour le cours "${session.course.name}"`,
+      "attendance_marked"
+    );
+  }
+
+  // 9. Notification à l'étudiant
+  await notificationService.sendNotification(
+    student_id,
+    "Présence enregistrée",
+    `Votre présence au cours "${session.course.name}" a été enregistrée`,
+    "attendance_success"
+  );
+
+  return attendance;
+}
+
 
   // Liste des présences pour une séance
   async getBySession(sessionId) {
@@ -132,10 +158,39 @@ class AttendanceService {
 
   //  Mise à jour d'une présence
   async updateAttendance(id, data) {
-    return prisma.attendance.update({
+    // Récupérer l'enregistrement actuel
+    const existing = await prisma.attendance.findUnique({
+      where: { id: Number(id) },
+      include: { session: { include: { course: true } }, student: true }
+    });
+
+    if (!existing) {
+      throw new Error("Attendance record not found");
+    }
+
+    // Mettre à jour l'enregistrement
+    const updated = await prisma.attendance.update({
       where: { id: Number(id) },
       data
     });
+
+    // Si le statut a changé vers 'absent', envoyer une notification à l'étudiant
+    if (data.status && data.status.toString().toLowerCase() === "absent") {
+      try {
+        const courseName = existing.session?.course?.name || "le cours";
+        await notificationService.sendNotification(
+          existing.student_id,
+          "You are marked ABSENT",
+          `You missed the session for ${courseName}.`,
+          "attendance"
+        );
+      } catch (err) {
+        // ne pas faire échouer la mise à jour si l'envoi de notification échoue
+        console.error("Failed to send absent notification:", err);
+      }
+    }
+
+    return updated;
   }
 
   // Suppression d'une présence

@@ -3,7 +3,7 @@
  * Client
 **/
 
-import * as runtime from './runtime/library.js';
+import * as runtime from './runtime/client.js';
 import $Types = runtime.Types // general types
 import $Public = runtime.Types.Public
 import $Utils = runtime.Types.Utils
@@ -203,7 +203,6 @@ export class PrismaClient<
 
   $transaction<R>(fn: (prisma: Omit<PrismaClient, runtime.ITXClientDenyList>) => $Utils.JsPromise<R>, options?: { maxWait?: number, timeout?: number, isolationLevel?: Prisma.TransactionIsolationLevel }): $Utils.JsPromise<R>
 
-
   $extends: $Extensions.ExtendsHook<"extends", Prisma.TypeMapCb<ClientOptions>, ExtArgs, $Utils.Call<Prisma.TypeMapCb<ClientOptions>, {
     extArgs: ExtArgs
   }>>
@@ -337,14 +336,6 @@ export namespace Prisma {
   export type DecimalJsLike = runtime.DecimalJsLike
 
   /**
-   * Metrics
-   */
-  export type Metrics = runtime.Metrics
-  export type Metric<T> = runtime.Metric<T>
-  export type MetricHistogram = runtime.MetricHistogram
-  export type MetricHistogramBucket = runtime.MetricHistogramBucket
-
-  /**
   * Extensions
   */
   export import Extension = $Extensions.UserArgs
@@ -355,11 +346,12 @@ export namespace Prisma {
   export import Exact = $Public.Exact
 
   /**
-   * Prisma Client JS version: 6.19.0
-   * Query Engine version: 2ba551f319ab1df4bc874a89965d8b3641056773
+   * Prisma Client JS version: 7.0.1
+   * Query Engine version: f09f2815f091dbba658cdcd2264306d88bb5bda6
    */
   export type PrismaVersion = {
     client: string
+    engine: string
   }
 
   export const prismaVersion: PrismaVersion
@@ -752,9 +744,6 @@ export namespace Prisma {
   export type ModelName = (typeof ModelName)[keyof typeof ModelName]
 
 
-  export type Datasources = {
-    db?: Datasource
-  }
 
   interface TypeMapCb<ClientOptions = {}> extends $Utils.Fn<{extArgs: $Extensions.InternalArgs }, $Utils.Record<string, any>> {
     returns: Prisma.TypeMap<this['params']['extArgs'], ClientOptions extends { omit: infer OmitOptions } ? OmitOptions : {}>
@@ -1464,14 +1453,6 @@ export namespace Prisma {
   export type ErrorFormat = 'pretty' | 'colorless' | 'minimal'
   export interface PrismaClientOptions {
     /**
-     * Overwrites the datasource url from your schema.prisma file
-     */
-    datasources?: Datasources
-    /**
-     * Overwrites the datasource url from your schema.prisma file
-     */
-    datasourceUrl?: string
-    /**
      * @default "colorless"
      */
     errorFormat?: ErrorFormat
@@ -1513,7 +1494,11 @@ export namespace Prisma {
     /**
      * Instance of a Driver Adapter, e.g., like one provided by `@prisma/adapter-planetscale`
      */
-    adapter?: runtime.SqlDriverAdapterFactory | null
+    adapter?: runtime.SqlDriverAdapterFactory
+    /**
+     * Prisma Accelerate URL allowing the client to connect through Accelerate instead of a direct database.
+     */
+    accelerateUrl?: string
     /**
      * Global configuration for omitting model fields by default.
      * 
@@ -8934,6 +8919,7 @@ export namespace Prisma {
     user_id: number | null
     title: string | null
     message: string | null
+    type: string | null
     is_read: boolean | null
     created_at: Date | null
   }
@@ -8943,6 +8929,7 @@ export namespace Prisma {
     user_id: number | null
     title: string | null
     message: string | null
+    type: string | null
     is_read: boolean | null
     created_at: Date | null
   }
@@ -8952,6 +8939,7 @@ export namespace Prisma {
     user_id: number
     title: number
     message: number
+    type: number
     is_read: number
     created_at: number
     _all: number
@@ -8973,6 +8961,7 @@ export namespace Prisma {
     user_id?: true
     title?: true
     message?: true
+    type?: true
     is_read?: true
     created_at?: true
   }
@@ -8982,6 +8971,7 @@ export namespace Prisma {
     user_id?: true
     title?: true
     message?: true
+    type?: true
     is_read?: true
     created_at?: true
   }
@@ -8991,6 +8981,7 @@ export namespace Prisma {
     user_id?: true
     title?: true
     message?: true
+    type?: true
     is_read?: true
     created_at?: true
     _all?: true
@@ -9087,6 +9078,7 @@ export namespace Prisma {
     user_id: number
     title: string
     message: string
+    type: string
     is_read: boolean
     created_at: Date
     _count: NotificationCountAggregateOutputType | null
@@ -9115,6 +9107,7 @@ export namespace Prisma {
     user_id?: boolean
     title?: boolean
     message?: boolean
+    type?: boolean
     is_read?: boolean
     created_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9125,6 +9118,7 @@ export namespace Prisma {
     user_id?: boolean
     title?: boolean
     message?: boolean
+    type?: boolean
     is_read?: boolean
     created_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9135,6 +9129,7 @@ export namespace Prisma {
     user_id?: boolean
     title?: boolean
     message?: boolean
+    type?: boolean
     is_read?: boolean
     created_at?: boolean
     user?: boolean | UserDefaultArgs<ExtArgs>
@@ -9145,11 +9140,12 @@ export namespace Prisma {
     user_id?: boolean
     title?: boolean
     message?: boolean
+    type?: boolean
     is_read?: boolean
     created_at?: boolean
   }
 
-  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "title" | "message" | "is_read" | "created_at", ExtArgs["result"]["notification"]>
+  export type NotificationOmit<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = $Extensions.GetOmit<"id" | "user_id" | "title" | "message" | "type" | "is_read" | "created_at", ExtArgs["result"]["notification"]>
   export type NotificationInclude<ExtArgs extends $Extensions.InternalArgs = $Extensions.DefaultArgs> = {
     user?: boolean | UserDefaultArgs<ExtArgs>
   }
@@ -9170,6 +9166,7 @@ export namespace Prisma {
       user_id: number
       title: string
       message: string
+      type: string
       is_read: boolean
       created_at: Date
     }, ExtArgs["result"]["notification"]>
@@ -9600,6 +9597,7 @@ export namespace Prisma {
     readonly user_id: FieldRef<"Notification", 'Int'>
     readonly title: FieldRef<"Notification", 'String'>
     readonly message: FieldRef<"Notification", 'String'>
+    readonly type: FieldRef<"Notification", 'String'>
     readonly is_read: FieldRef<"Notification", 'Boolean'>
     readonly created_at: FieldRef<"Notification", 'DateTime'>
   }
@@ -12226,6 +12224,7 @@ export namespace Prisma {
     user_id: 'user_id',
     title: 'title',
     message: 'message',
+    type: 'type',
     is_read: 'is_read',
     created_at: 'created_at'
   };
@@ -12830,6 +12829,7 @@ export namespace Prisma {
     user_id?: IntFilter<"Notification"> | number
     title?: StringFilter<"Notification"> | string
     message?: StringFilter<"Notification"> | string
+    type?: StringFilter<"Notification"> | string
     is_read?: BoolFilter<"Notification"> | boolean
     created_at?: DateTimeFilter<"Notification"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -12840,6 +12840,7 @@ export namespace Prisma {
     user_id?: SortOrder
     title?: SortOrder
     message?: SortOrder
+    type?: SortOrder
     is_read?: SortOrder
     created_at?: SortOrder
     user?: UserOrderByWithRelationInput
@@ -12853,6 +12854,7 @@ export namespace Prisma {
     user_id?: IntFilter<"Notification"> | number
     title?: StringFilter<"Notification"> | string
     message?: StringFilter<"Notification"> | string
+    type?: StringFilter<"Notification"> | string
     is_read?: BoolFilter<"Notification"> | boolean
     created_at?: DateTimeFilter<"Notification"> | Date | string
     user?: XOR<UserScalarRelationFilter, UserWhereInput>
@@ -12863,6 +12865,7 @@ export namespace Prisma {
     user_id?: SortOrder
     title?: SortOrder
     message?: SortOrder
+    type?: SortOrder
     is_read?: SortOrder
     created_at?: SortOrder
     _count?: NotificationCountOrderByAggregateInput
@@ -12880,6 +12883,7 @@ export namespace Prisma {
     user_id?: IntWithAggregatesFilter<"Notification"> | number
     title?: StringWithAggregatesFilter<"Notification"> | string
     message?: StringWithAggregatesFilter<"Notification"> | string
+    type?: StringWithAggregatesFilter<"Notification"> | string
     is_read?: BoolWithAggregatesFilter<"Notification"> | boolean
     created_at?: DateTimeWithAggregatesFilter<"Notification"> | Date | string
   }
@@ -13434,6 +13438,7 @@ export namespace Prisma {
   export type NotificationCreateInput = {
     title: string
     message: string
+    type: string
     is_read?: boolean
     created_at?: Date | string
     user: UserCreateNestedOneWithoutNotificationsInput
@@ -13444,6 +13449,7 @@ export namespace Prisma {
     user_id: number
     title: string
     message: string
+    type: string
     is_read?: boolean
     created_at?: Date | string
   }
@@ -13451,6 +13457,7 @@ export namespace Prisma {
   export type NotificationUpdateInput = {
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
     user?: UserUpdateOneRequiredWithoutNotificationsNestedInput
@@ -13461,6 +13468,7 @@ export namespace Prisma {
     user_id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -13470,6 +13478,7 @@ export namespace Prisma {
     user_id: number
     title: string
     message: string
+    type: string
     is_read?: boolean
     created_at?: Date | string
   }
@@ -13477,6 +13486,7 @@ export namespace Prisma {
   export type NotificationUpdateManyMutationInput = {
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -13486,6 +13496,7 @@ export namespace Prisma {
     user_id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -14167,6 +14178,7 @@ export namespace Prisma {
     user_id?: SortOrder
     title?: SortOrder
     message?: SortOrder
+    type?: SortOrder
     is_read?: SortOrder
     created_at?: SortOrder
   }
@@ -14181,6 +14193,7 @@ export namespace Prisma {
     user_id?: SortOrder
     title?: SortOrder
     message?: SortOrder
+    type?: SortOrder
     is_read?: SortOrder
     created_at?: SortOrder
   }
@@ -14190,6 +14203,7 @@ export namespace Prisma {
     user_id?: SortOrder
     title?: SortOrder
     message?: SortOrder
+    type?: SortOrder
     is_read?: SortOrder
     created_at?: SortOrder
   }
@@ -15227,6 +15241,7 @@ export namespace Prisma {
   export type NotificationCreateWithoutUserInput = {
     title: string
     message: string
+    type: string
     is_read?: boolean
     created_at?: Date | string
   }
@@ -15235,6 +15250,7 @@ export namespace Prisma {
     id?: number
     title: string
     message: string
+    type: string
     is_read?: boolean
     created_at?: Date | string
   }
@@ -15418,6 +15434,7 @@ export namespace Prisma {
     user_id?: IntFilter<"Notification"> | number
     title?: StringFilter<"Notification"> | string
     message?: StringFilter<"Notification"> | string
+    type?: StringFilter<"Notification"> | string
     is_read?: BoolFilter<"Notification"> | boolean
     created_at?: DateTimeFilter<"Notification"> | Date | string
   }
@@ -16376,6 +16393,7 @@ export namespace Prisma {
     id?: number
     title: string
     message: string
+    type: string
     is_read?: boolean
     created_at?: Date | string
   }
@@ -16513,6 +16531,7 @@ export namespace Prisma {
   export type NotificationUpdateWithoutUserInput = {
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16521,6 +16540,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
@@ -16529,6 +16549,7 @@ export namespace Prisma {
     id?: IntFieldUpdateOperationsInput | number
     title?: StringFieldUpdateOperationsInput | string
     message?: StringFieldUpdateOperationsInput | string
+    type?: StringFieldUpdateOperationsInput | string
     is_read?: BoolFieldUpdateOperationsInput | boolean
     created_at?: DateTimeFieldUpdateOperationsInput | Date | string
   }
