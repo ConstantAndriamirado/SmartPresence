@@ -53,8 +53,8 @@ export async function markMissingAttendances({ windowMinutes = 15 } = {}) {
           // send notification to student
           await notificationService.sendNotification(
             student.id,
-            "You are marked ABSENT",
-            `You missed the session for ${session.course?.name || "the course"}.`,
+            "Vous êtes marqué absent",
+            `Vous avez manquez la session pour ${session.course?.name || "the course"}.`,
             "attendance"
           );
 

@@ -106,6 +106,7 @@ model Session {
   course         Course          @relation(fields: [course_id], references: [id])
   teacher        User?           @relation("TeacherSessions", fields: [teacher_id], references: [id])
   attendances    Attendance[]
+  notifications  Notification[]
 }
 
 model Attendance {
@@ -128,6 +129,7 @@ model Attendance {
 model Notification {
   id          Int       @id @default(autoincrement())
   user_id     Int
+  session_id  Int?
   title       String
   message     String
   type        String    // "attendance", "course", "session", etc.
@@ -135,6 +137,7 @@ model Notification {
   created_at  DateTime  @default(now())
 
   user        User      @relation(fields: [user_id], references: [id])
+  session     Session?  @relation(fields: [session_id], references: [id])
 }
 
 
