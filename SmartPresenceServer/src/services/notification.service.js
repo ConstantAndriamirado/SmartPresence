@@ -78,6 +78,12 @@ class NotificationService {
     });
   }
 
+  async deleteById(id, user_id) {
+    return prisma.notification.delete({
+      where: { id }
+    });
+  }
+
   async clearAll(user_id) {
     return prisma.notification.deleteMany({
       where: { user_id }

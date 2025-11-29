@@ -23,104 +23,300 @@
       "ErrorResponse": {
         "type": "object",
         "properties": {
-          "error": { "type": "string", "description": "Human-readable error message" }
+          "error": {
+            "type": "string",
+            "description": "Human-readable error message"
+          }
         }
       },
       "User": {
         "type": "object",
         "properties": {
-          "id": { "type": "integer" },
-          "full_name": { "type": "string", "description": "User full name" },
-          "email": { "type": "string", "format": "email" },
-          "role": { "type": "string", "enum": ["admin","teacher","student"] },
-          "photo_url": { "type": "string", "nullable": true },
-          "created_at": { "type": "string", "format": "date-time" },
-          "updated_at": { "type": "string", "format": "date-time" }
+          "id": {
+            "type": "integer"
+          },
+          "full_name": {
+            "type": "string",
+            "description": "User full name"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "teacher",
+              "student"
+            ]
+          },
+          "photo_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "updated_at": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       },
       "AuthRegister": {
         "type": "object",
-        "required": ["full_name", "email", "password", "role"],
+        "required": [
+          "full_name",
+          "email",
+          "password",
+          "role"
+        ],
         "properties": {
-          "full_name": { "type": "string" },
-          "email": { "type": "string", "format": "email" },
-          "password": { "type": "string", "description": "Plain-text password (will be hashed on server)" },
-          "role": { "type": "string", "enum": ["admin","teacher","student"] },
-          "photo_url": { "type": "string", "nullable": true }
+          "full_name": {
+            "type": "string"
+          },
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string",
+            "description": "Plain-text password (will be hashed on server)"
+          },
+          "role": {
+            "type": "string",
+            "enum": [
+              "admin",
+              "teacher",
+              "student"
+            ]
+          },
+          "photo_url": {
+            "type": "string",
+            "nullable": true
+          }
         }
       },
       "AuthLogin": {
         "type": "object",
-        "required": ["email", "password"],
+        "required": [
+          "email",
+          "password"
+        ],
         "properties": {
-          "email": { "type": "string", "format": "email" },
-          "password": { "type": "string" }
+          "email": {
+            "type": "string",
+            "format": "email"
+          },
+          "password": {
+            "type": "string"
+          }
         }
       },
       "TokenResponse": {
         "type": "object",
         "properties": {
-          "accessToken": { "type": "string" , "description": "JWT used in Authorization header"},
-          "refreshToken": { "type": "string" , "description": "Long-lived refresh token"},
-          "user": { "$ref": "#/components/schemas/User" }
+          "accessToken": {
+            "type": "string",
+            "description": "JWT used in Authorization header"
+          },
+          "refreshToken": {
+            "type": "string",
+            "description": "Long-lived refresh token"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          }
         }
       },
       "Course": {
         "type": "object",
         "properties": {
-          "id": { "type": "integer" },
-          "name": { "type": "string" },
-          "code": { "type": "string" },
-          "description": { "type": "string", "nullable": true },
-          "department_id": { "type": "integer" },
-          "teacher_id": { "type": "integer", "nullable": true },
-          "created_at": { "type": "string", "format": "date-time" }
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "code": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          },
+          "department_id": {
+            "type": "integer"
+          },
+          "teacher_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       },
       "Session": {
         "type": "object",
         "properties": {
-          "id": { "type": "integer" },
-          "course_id": { "type": "integer" },
-          "teacher_id": { "type": "integer", "nullable": true },
-          "session_date": { "type": "string", "format": "date-time" },
-          "start_time": { "type": "string", "format": "date-time" },
-          "end_time": { "type": "string", "format": "date-time" },
-          "qr_code_token": { "type": "string", "nullable": true },
-          "latitude": { "type": "number", "format": "float", "nullable": true },
-          "longitude": { "type": "number", "format": "float", "nullable": true },
-          "created_at": { "type": "string", "format": "date-time" }
+          "id": {
+            "type": "integer"
+          },
+          "course_id": {
+            "type": "integer"
+          },
+          "teacher_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "session_date": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "start_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "end_time": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "qr_code_token": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          }
         }
       },
       "Attendance": {
         "type": "object",
         "properties": {
-          "id": { "type": "integer" },
-          "session_id": { "type": "integer" },
-          "student_id": { "type": "integer" },
-          "status": { "type": "string", "enum": ["present","absent","late"] },
-          "selfie_url": { "type": "string", "nullable": true },
-          "latitude": { "type": "number", "format": "float", "nullable": true },
-          "longitude": { "type": "number", "format": "float", "nullable": true },
-          "scanned_at": { "type": "string", "format": "date-time" },
-          "verified": { "type": "boolean" }
+          "id": {
+            "type": "integer"
+          },
+          "session_id": {
+            "type": "integer"
+          },
+          "student_id": {
+            "type": "integer"
+          },
+          "status": {
+            "type": "string",
+            "enum": [
+              "present",
+              "absent",
+              "late"
+            ]
+          },
+          "selfie_url": {
+            "type": "string",
+            "nullable": true
+          },
+          "latitude": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "longitude": {
+            "type": "number",
+            "format": "float",
+            "nullable": true
+          },
+          "scanned_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "verified": {
+            "type": "boolean"
+          }
         }
       },
       "Department": {
         "type": "object",
         "properties": {
-          "id": { "type": "integer" },
-          "name": { "type": "string" },
-          "description": { "type": "string", "nullable": true }
+          "id": {
+            "type": "integer"
+          },
+          "name": {
+            "type": "string"
+          },
+          "description": {
+            "type": "string",
+            "nullable": true
+          }
         }
       },
       "Enrollment": {
         "type": "object",
         "properties": {
-          "id": { "type": "integer" },
-          "student_id": { "type": "integer" },
-          "course_id": { "type": "integer" },
-          "enrolled_at": { "type": "string", "format": "date-time" }
+          "id": {
+            "type": "integer"
+          },
+          "student_id": {
+            "type": "integer"
+          },
+          "course_id": {
+            "type": "integer"
+          },
+          "enrolled_at": {
+            "type": "string",
+            "format": "date-time"
+          }
+        }
+      },
+      "Notification": {
+        "type": "object",
+        "properties": {
+          "id": {
+            "type": "integer"
+          },
+          "user_id": {
+            "type": "integer"
+          },
+          "session_id": {
+            "type": "integer",
+            "nullable": true
+          },
+          "title": {
+            "type": "string"
+          },
+          "message": {
+            "type": "string"
+          },
+          "type": {
+            "type": "string",
+            "description": "Notification type (e.g. 'session_reminder', 'attendance', 'course')"
+          },
+          "is_read": {
+            "type": "boolean"
+          },
+          "created_at": {
+            "type": "string",
+            "format": "date-time"
+          },
+          "user": {
+            "$ref": "#/components/schemas/User"
+          },
+          "session": {
+            "$ref": "#/components/schemas/Session"
+          }
         }
       }
     }
@@ -139,17 +335,37 @@
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/AuthRegister" }
+              "schema": {
+                "$ref": "#/components/schemas/AuthRegister"
+              }
             }
           }
         },
         "responses": {
           "201": {
             "description": "User account created successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid input or user already exists", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
-        }
+          "400": {
+            "description": "Invalid input or user already exists",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Authentication"
+        ]
       }
     },
     "/api/auth/login": {
@@ -160,17 +376,37 @@
           "required": true,
           "content": {
             "application/json": {
-              "schema": { "$ref": "#/components/schemas/AuthLogin" }
+              "schema": {
+                "$ref": "#/components/schemas/AuthLogin"
+              }
             }
           }
         },
         "responses": {
           "200": {
             "description": "Authentication successful",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TokenResponse" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
           },
-          "401": { "description": "Invalid credentials", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
-        }
+          "401": {
+            "description": "Invalid credentials",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Authentication"
+        ]
       }
     },
     "/api/auth/refresh": {
@@ -184,9 +420,14 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "refreshToken": { "type": "string", "description": "The refresh token from previous authentication" }
+                  "refreshToken": {
+                    "type": "string",
+                    "description": "The refresh token from previous authentication"
+                  }
                 },
-                "required": ["refreshToken"]
+                "required": [
+                  "refreshToken"
+                ]
               }
             }
           }
@@ -194,50 +435,116 @@
         "responses": {
           "200": {
             "description": "New token generated successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/TokenResponse" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/TokenResponse"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid or expired refresh token", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
-        }
+          "400": {
+            "description": "Invalid or expired refresh token",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Authentication"
+        ]
       }
     },
     "/api/auth/logout": {
       "post": {
         "summary": "Logout current user",
         "description": "End the current user session by invalidating the refresh token. The access token will expire at its scheduled time. This helps prevent unauthorized access if a token is compromised.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
-          "200": { "description": "Successfully logged out" },
-          "401": { "description": "Not authenticated", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } }
-        }
+          "200": {
+            "description": "Successfully logged out"
+          },
+          "401": {
+            "description": "Not authenticated",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Authentication"
+        ]
       }
     },
     "/api/users/me": {
       "get": {
         "summary": "Get current user profile",
         "description": "Retrieve the profile information of the authenticated user. This endpoint identifies the user from the JWT token and returns their full profile.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Current user profile retrieved",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
           },
-          "401": { "description": "Not authenticated" }
-        }
+          "401": {
+            "description": "Not authenticated"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       },
       "put": {
         "summary": "Update current user profile",
         "description": "Update the profile of the authenticated user. Send only the fields you want to modify: full_name, email, password (will be hashed), or photo_url.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "full_name": { "type": "string" },
-                  "email": { "type": "string", "format": "email" },
-                  "password": { "type": "string", "description": "New password (will be hashed)" },
-                  "photo_url": { "type": "string", "nullable": true }
+                  "full_name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "New password (will be hashed)"
+                  },
+                  "photo_url": {
+                    "type": "string",
+                    "nullable": true
+                  }
                 }
               }
             }
@@ -246,142 +553,353 @@
         "responses": {
           "200": {
             "description": "Profile updated successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid input" },
-          "401": { "description": "Not authenticated" }
-        }
+          "400": {
+            "description": "Invalid input"
+          },
+          "401": {
+            "description": "Not authenticated"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       }
     },
     "/api/users/all": {
       "get": {
         "summary": "List all users (admin only)",
         "description": "Retrieve a list of all users in the system. This endpoint returns user profiles for administrators only. Includes students, teachers, and other admin accounts.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "List of users retrieved successfully",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/User" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/User"
+                  }
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - admin required" }
-        }
+          "403": {
+            "description": "Forbidden - admin required"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       }
     },
     "/api/users/{id}": {
       "get": {
         "summary": "Get user by ID (admin)",
         "description": "Retrieve a specific user's profile by their ID. Admin only endpoint.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric ID of the user to fetch" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the user to fetch"
+          }
+        ],
         "responses": {
           "200": {
             "description": "User found",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "User not found" }
-        }
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       },
       "put": {
         "summary": "Update a user (admin)",
         "description": "Update user information. Admin can modify any user's details including full_name, email, password, and photo_url. Send only the fields you want to update.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric ID of the user to update" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the user to update"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "full_name": { "type": "string" },
-                  "email": { "type": "string", "format": "email" },
-                  "password": { "type": "string", "description": "Plain-text password (will be hashed)" },
-                  "photo_url": { "type": "string", "nullable": true }
+                  "full_name": {
+                    "type": "string"
+                  },
+                  "email": {
+                    "type": "string",
+                    "format": "email"
+                  },
+                  "password": {
+                    "type": "string",
+                    "description": "Plain-text password (will be hashed)"
+                  },
+                  "photo_url": {
+                    "type": "string",
+                    "nullable": true
+                  }
                 }
               }
             }
           }
         },
         "responses": {
-          "200": { "description": "User updated successfully", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } } },
-          "400": { "description": "Invalid data provided" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "User not found" }
-        }
+          "200": {
+            "description": "User updated successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid data provided"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       },
       "delete": {
         "summary": "Delete a user (admin)",
         "description": "Permanently delete a user account from the system. This action cannot be undone. Admin only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric ID of the user to delete" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the user to delete"
+          }
+        ],
         "responses": {
-          "200": { "description": "User deleted successfully" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "User not found" }
-        }
+          "200": {
+            "description": "User deleted successfully"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "User not found"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       }
     },
     "/api/users/create-user": {
       "post": {
         "summary": "Create a user (admin)",
         "description": "Create a new user account. Admin only endpoint. Provide full_name, email, password and role. Role must be one of: admin, teacher, or student.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
-          "content": { "application/json": { "schema": { "$ref": "#/components/schemas/AuthRegister" } } }
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/AuthRegister"
+              }
+            }
+          }
         },
         "responses": {
           "201": {
             "description": "User created successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/User" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/User"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid input or user already exists" },
-          "403": { "description": "Forbidden - admin required" }
-        }
+          "400": {
+            "description": "Invalid input or user already exists"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          }
+        },
+        "tags": [
+          "Users"
+        ]
       }
     },
     "/api/courses/all": {
       "get": {
         "summary": "List all courses",
         "description": "Retrieve a list of all available courses in the system. Accessible to all authenticated users.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "List of all courses",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Course" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "tags": [
+          "Courses"
+        ]
       }
     },
     "/api/courses/{id}": {
       "get": {
         "summary": "Get course by ID",
         "description": "Retrieve detailed information about a specific course by its ID.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric ID of the course" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the course"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Course details retrieved",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Course" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
           },
-          "404": { "description": "Course not found" }
-        }
+          "404": {
+            "description": "Course not found"
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
       },
       "put": {
         "summary": "Update a course",
         "description": "Update course information. Teachers can update their own courses, and administrators can update any course. Send only fields to update (name, code, description, department_id).",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric ID of the course to update" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the course to update"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string" },
-                  "code": { "type": "string" },
-                  "description": { "type": "string", "nullable": true },
-                  "department_id": { "type": "integer" }
+                  "name": {
+                    "type": "string"
+                  },
+                  "code": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true
+                  },
+                  "department_id": {
+                    "type": "integer"
+                  }
                 }
               }
             }
@@ -390,30 +908,72 @@
         "responses": {
           "200": {
             "description": "Course updated successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Course" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid data" },
-          "403": { "description": "Forbidden - must be course teacher or admin" },
-          "404": { "description": "Course not found" }
-        }
+          "400": {
+            "description": "Invalid data"
+          },
+          "403": {
+            "description": "Forbidden - must be course teacher or admin"
+          },
+          "404": {
+            "description": "Course not found"
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
       },
       "delete": {
         "summary": "Delete a course",
         "description": "Delete a course from the system. Only the course's teacher or an administrator can delete it.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "Numeric ID of the course to delete" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the course to delete"
+          }
+        ],
         "responses": {
-          "200": { "description": "Course deleted successfully" },
-          "403": { "description": "Forbidden - must be course teacher or admin" },
-          "404": { "description": "Course not found" }
-        }
+          "200": {
+            "description": "Course deleted successfully"
+          },
+          "403": {
+            "description": "Forbidden - must be course teacher or admin"
+          },
+          "404": {
+            "description": "Course not found"
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
       }
     },
     "/api/courses/create": {
       "post": {
         "summary": "Create a course",
         "description": "Create a new course. Only teachers and administrators can create courses. Provide name and code (required), and optionally description and department_id.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -421,12 +981,28 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string", "description": "Course name" },
-                  "code": { "type": "string", "description": "Unique course code (e.g., CS101)" },
-                  "description": { "type": "string", "nullable": true, "description": "Optional course description" },
-                  "department_id": { "type": "integer", "description": "Optional department ID" }
+                  "name": {
+                    "type": "string",
+                    "description": "Course name"
+                  },
+                  "code": {
+                    "type": "string",
+                    "description": "Unique course code (e.g., CS101)"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Optional course description"
+                  },
+                  "department_id": {
+                    "type": "integer",
+                    "description": "Optional department ID"
+                  }
                 },
-                "required": ["name", "code"]
+                "required": [
+                  "name",
+                  "code"
+                ]
               }
             }
           }
@@ -434,18 +1010,35 @@
         "responses": {
           "201": {
             "description": "Course created successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Course" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Course"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid input or course code already exists" },
-          "403": { "description": "Forbidden - teacher or admin required" }
-        }
+          "400": {
+            "description": "Invalid input or course code already exists"
+          },
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          }
+        },
+        "tags": [
+          "Courses"
+        ]
       }
     },
     "/api/sessions/create": {
       "post": {
         "summary": "Create a session",
         "description": "Create a new session for a course. Teachers and administrators only. A session represents a scheduled class meeting. Latitude and longitude are used for geolocation verification during attendance marking.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -453,15 +1046,46 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "course_id": { "type": "integer", "description": "ID of the course" },
-                  "teacher_id": { "type": "integer", "description": "Optional - ID of the teacher (defaults to authenticated user if not provided)" },
-                  "session_date": { "type": "string", "format": "date-time", "description": "Date of the session" },
-                  "start_time": { "type": "string", "format": "date-time", "description": "Session start time" },
-                  "end_time": { "type": "string", "format": "date-time", "description": "Session end time" },
-                  "latitude": { "type": "number", "format": "float", "description": "Class room latitude for geolocation verification" },
-                  "longitude": { "type": "number", "format": "float", "description": "Class room longitude for geolocation verification" }
+                  "course_id": {
+                    "type": "integer",
+                    "description": "ID of the course"
+                  },
+                  "teacher_id": {
+                    "type": "integer",
+                    "description": "Optional - ID of the teacher (defaults to authenticated user if not provided)"
+                  },
+                  "session_date": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Date of the session"
+                  },
+                  "start_time": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Session start time"
+                  },
+                  "end_time": {
+                    "type": "string",
+                    "format": "date-time",
+                    "description": "Session end time"
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Class room latitude for geolocation verification"
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "format": "float",
+                    "description": "Class room longitude for geolocation verification"
+                  }
                 },
-                "required": ["course_id", "session_date", "start_time", "end_time"]
+                "required": [
+                  "course_id",
+                  "session_date",
+                  "start_time",
+                  "end_time"
+                ]
               }
             }
           }
@@ -469,48 +1093,126 @@
         "responses": {
           "201": {
             "description": "Session created successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid input" },
-          "403": { "description": "Forbidden - teacher or admin required" }
-        }
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/sessions/course/{courseId}": {
       "get": {
         "summary": "Get sessions for a course",
         "description": "Retrieve all sessions associated with a specific course. Accessible to all authenticated users.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the course" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the course"
+          }
+        ],
         "responses": {
           "200": {
             "description": "List of sessions for the course",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Session" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Session"
+                  }
+                }
+              }
+            }
           }
-        }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/sessions/details/{id}": {
       "get": {
         "summary": "Get session details",
         "description": "Retrieve detailed information about a specific session.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Session details",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
           },
-          "404": { "description": "Session not found" }
-        }
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/sessions/{id}/qr": {
       "get": {
         "summary": "Get QR payload for session",
         "description": "Get the payload that should be encoded into a QR code for attendance marking. This token is used to verify that students are marking attendance for the correct session. Teachers and administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
         "responses": {
           "200": {
             "description": "QR payload containing session ID and token",
@@ -519,25 +1221,53 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "sessionId": { "type": "integer" },
-                    "qr_code_token": { "type": "string" }
+                    "sessionId": {
+                      "type": "integer"
+                    },
+                    "qr_code_token": {
+                      "type": "string"
+                    }
                   },
-                  "example": { "sessionId": 42, "qr_code_token": "abc123xyz" }
+                  "example": {
+                    "sessionId": 42,
+                    "qr_code_token": "abc123xyz"
+                  }
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - teacher or admin required" },
-          "404": { "description": "Session not found" }
-        }
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/sessions/{id}/qr/regenerate": {
       "patch": {
         "summary": "Regenerate QR token for a session",
         "description": "Generate a new QR token for a session, invalidating the old one. Use this to prevent attendance marking fraud. Teachers and administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
         "responses": {
           "200": {
             "description": "New QR payload with regenerated token",
@@ -546,36 +1276,79 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "sessionId": { "type": "integer" },
-                    "qr_code_token": { "type": "string" }
+                    "sessionId": {
+                      "type": "integer"
+                    },
+                    "qr_code_token": {
+                      "type": "string"
+                    }
                   },
-                  "example": { "sessionId": 42, "qr_code_token": "new-token-xyz789" }
+                  "example": {
+                    "sessionId": 42,
+                    "qr_code_token": "new-token-xyz789"
+                  }
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - teacher or admin required" },
-          "404": { "description": "Session not found" }
-        }
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/sessions/edit/{id}": {
       "put": {
         "summary": "Edit session",
         "description": "Update session details. Send only the fields you want to modify (session_date, start_time, end_time, latitude, longitude).",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "session_date": { "type": "string", "format": "date-time" },
-                  "start_time": { "type": "string", "format": "date-time" },
-                  "end_time": { "type": "string", "format": "date-time" },
-                  "latitude": { "type": "number", "format": "float" },
-                  "longitude": { "type": "number", "format": "float" }
+                  "session_date": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "start_time": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "end_time": {
+                    "type": "string",
+                    "format": "date-time"
+                  },
+                  "latitude": {
+                    "type": "number",
+                    "format": "float"
+                  },
+                  "longitude": {
+                    "type": "number",
+                    "format": "float"
+                  }
                 }
               }
             }
@@ -584,31 +1357,71 @@
         "responses": {
           "200": {
             "description": "Session updated successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Session" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Session"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid data" },
-          "404": { "description": "Session not found" }
-        }
+          "400": {
+            "description": "Invalid data"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/sessions/delete/{id}": {
       "delete": {
         "summary": "Delete session",
         "description": "Delete a session. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session to delete" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session to delete"
+          }
+        ],
         "responses": {
-          "200": { "description": "Session deleted successfully" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Session not found" }
-        }
+          "200": {
+            "description": "Session deleted successfully"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Sessions"
+        ]
       }
     },
     "/api/attendances/mark": {
       "post": {
         "summary": "Mark attendance (student)",
         "description": "Students mark their attendance by sending session_id, optional qr_code_token, latitude, longitude and an optional selfie file. The endpoint accepts multipart/form-data for the selfie field.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -616,79 +1429,230 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "session_id": { "type": "string", "description": "Session id (integer as string or number)" },
-                  "qr_code_token": { "type": "string", "description": "Token from QR payload (optional)" },
-                  "latitude": { "type": "string", "description": "Latitude as decimal string" },
-                  "longitude": { "type": "string", "description": "Longitude as decimal string" },
-                  "selfie": { "type": "string", "format": "binary", "description": "Optional image file sent as form-data (field name 'selfie')" }
+                  "session_id": {
+                    "type": "string",
+                    "description": "Session id (integer as string or number)"
+                  },
+                  "qr_code_token": {
+                    "type": "string",
+                    "description": "Token from QR payload (optional)"
+                  },
+                  "latitude": {
+                    "type": "string",
+                    "description": "Latitude as decimal string"
+                  },
+                  "longitude": {
+                    "type": "string",
+                    "description": "Longitude as decimal string"
+                  },
+                  "selfie": {
+                    "type": "string",
+                    "format": "binary",
+                    "description": "Optional image file sent as form-data (field name 'selfie')"
+                  }
                 },
-                "required": ["session_id", "latitude", "longitude"]
+                "required": [
+                  "session_id",
+                  "latitude",
+                  "longitude"
+                ]
               }
             }
           }
         },
-        "responses": { "201": { "description": "Attendance recorded", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } } }, "400": { "description": "Bad request", "content": { "application/json": { "schema": { "$ref": "#/components/schemas/ErrorResponse" } } } } }
+        "responses": {
+          "201": {
+            "description": "Attendance recorded",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attendance"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Bad request",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/ErrorResponse"
+                }
+              }
+            }
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
       }
     },
     "/api/attendances/session/{sessionId}": {
       "get": {
         "summary": "Get attendances for a session",
         "description": "Retrieve all attendance records for a specific session. Includes student information and status. Teachers and administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "sessionId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Array of attendance records with student details",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Attendance"
+                  }
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - teacher or admin required" }
-        }
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
       }
     },
     "/api/attendances/student/{studentId}": {
       "get": {
         "summary": "Get attendance history for a student",
         "description": "Retrieve the complete attendance history for a specific student across all courses and sessions. Teachers can view their students' records, students can view their own records, and administrators can view any student's records.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "studentId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the student" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "studentId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the student"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Array of attendance records for the student",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Attendance"
+                  }
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - not authorized to view this student's records" }
-        }
+          "403": {
+            "description": "Forbidden - not authorized to view this student's records"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
       }
     },
     "/api/attendances/course/{courseId}": {
       "get": {
         "summary": "Get attendances for a course",
         "description": "Retrieve all attendance records for all sessions in a course. Useful for generating course-wide attendance reports. Teachers and administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "courseId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the course" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "courseId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the course"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Array of attendance records for all sessions in the course",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Attendance" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Attendance"
+                  }
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - teacher or admin required" }
-        }
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
       }
     },
     "/api/attendances/edit/{id}": {
       "put": {
         "summary": "Update an attendance record",
         "description": "Modify an existing attendance record. Typically used to correct manual errors in attendance status (change from absent to present, or adjust status). Teachers and administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the attendance record" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the attendance record"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "status": { "type": "string", "enum": ["present", "absent", "late"] },
-                  "verified": { "type": "boolean" }
+                  "status": {
+                    "type": "string",
+                    "enum": [
+                      "present",
+                      "absent",
+                      "late"
+                    ]
+                  },
+                  "verified": {
+                    "type": "boolean"
+                  }
                 }
               }
             }
@@ -697,32 +1661,74 @@
         "responses": {
           "200": {
             "description": "Attendance record updated successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Attendance" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Attendance"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid data" },
-          "403": { "description": "Forbidden - teacher or admin required" },
-          "404": { "description": "Attendance record not found" }
-        }
+          "400": {
+            "description": "Invalid data"
+          },
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          },
+          "404": {
+            "description": "Attendance record not found"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
       }
     },
     "/api/attendances/delete/{id}": {
       "delete": {
         "summary": "Delete an attendance record",
         "description": "Remove an attendance record from the system. This action cannot be undone. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the attendance record to delete" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the attendance record to delete"
+          }
+        ],
         "responses": {
-          "200": { "description": "Attendance record deleted successfully" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Attendance record not found" }
-        }
+          "200": {
+            "description": "Attendance record deleted successfully"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Attendance record not found"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
       }
     },
     "/api/departments/create": {
       "post": {
         "summary": "Create a department (admin)",
         "description": "Create a new academic department. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "requestBody": {
           "required": true,
           "content": {
@@ -730,10 +1736,19 @@
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string", "description": "Department name (e.g., 'Computer Science')" },
-                  "description": { "type": "string", "nullable": true, "description": "Optional department description" }
+                  "name": {
+                    "type": "string",
+                    "description": "Department name (e.g., 'Computer Science')"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true,
+                    "description": "Optional department description"
+                  }
                 },
-                "required": ["name"]
+                "required": [
+                  "name"
+                ]
               }
             }
           }
@@ -741,57 +1756,134 @@
         "responses": {
           "201": {
             "description": "Department created successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Department"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid input" },
-          "403": { "description": "Forbidden - admin required" }
-        }
+          "400": {
+            "description": "Invalid input"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          }
+        },
+        "tags": [
+          "Departments"
+        ]
       }
     },
     "/api/departments/all": {
       "get": {
         "summary": "List departments (admin)",
         "description": "Retrieve a list of all departments in the system. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Array of departments",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Department" } } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Department"
+                  }
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - admin required" }
-        }
+          "403": {
+            "description": "Forbidden - admin required"
+          }
+        },
+        "tags": [
+          "Departments"
+        ]
       }
     },
     "/api/departments/{id}": {
       "get": {
         "summary": "Get department by ID (admin)",
         "description": "Retrieve details of a specific department by ID. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the department" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the department"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Department details",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Department"
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Department not found" }
-        }
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Department not found"
+          }
+        },
+        "tags": [
+          "Departments"
+        ]
       }
     },
     "/api/departments/edit/{id}": {
       "put": {
         "summary": "Edit department (admin)",
         "description": "Update department information. Send only fields to update (name, description). Administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the department to update" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the department to update"
+          }
+        ],
         "requestBody": {
           "content": {
             "application/json": {
               "schema": {
                 "type": "object",
                 "properties": {
-                  "name": { "type": "string" },
-                  "description": { "type": "string", "nullable": true }
+                  "name": {
+                    "type": "string"
+                  },
+                  "description": {
+                    "type": "string",
+                    "nullable": true
+                  }
                 }
               }
             }
@@ -800,84 +1892,102 @@
         "responses": {
           "200": {
             "description": "Department updated successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Department" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Department"
+                }
+              }
+            }
           },
-          "400": { "description": "Invalid data" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Department not found" }
-        }
+          "400": {
+            "description": "Invalid data"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Department not found"
+          }
+        },
+        "tags": [
+          "Departments"
+        ]
       }
     },
     "/api/departments/delete/{id}": {
       "delete": {
         "summary": "Delete department (admin)",
         "description": "Remove a department from the system. Administrators only. Ensure no courses are assigned to this department before deletion.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the department to delete" }],
-        "responses": {
-          "200": { "description": "Department deleted successfully" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Department not found" }
-        }
-      }
-    },
-    "/api/enrollments/create": {
-      "post": {
-        "summary": "Enroll a student in a course (admin)",
-        "description": "Register a student for a course. Administrators only. Provide student_id and course_id.",
-        "security": [{ "bearerAuth": [] }],
-        "requestBody": {
-          "required": true,
-          "content": {
-            "application/json": {
-              "schema": {
-                "type": "object",
-                "properties": {
-                  "student_id": { "type": "integer", "description": "ID of the student" },
-                  "course_id": { "type": "integer", "description": "ID of the course" }
-                },
-                "required": ["student_id", "course_id"]
-              }
-            }
+        "security": [
+          {
+            "bearerAuth": []
           }
-        },
-        "responses": {
-          "201": {
-            "description": "Student enrolled successfully",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Enrollment" } } }
-          },
-          "400": { "description": "Invalid input or already enrolled" },
-          "403": { "description": "Forbidden - admin required" }
-        }
-      }
-    },
-    "/api/enrollments/all": {
-      "get": {
-        "summary": "List enrollments (admin)",
-        "description": "Retrieve a list of all course enrollments in the system. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the department to delete"
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Array of enrollments",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Enrollment" } } } }
+            "description": "Department deleted successfully"
           },
-          "403": { "description": "Forbidden - admin required" }
-        }
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Department not found"
+          }
+        },
+        "tags": [
+          "Departments"
+        ]
       }
     },
     "/api/enrollments/{id}": {
       "get": {
         "summary": "Get enrollment by ID (admin)",
         "description": "Retrieve details of a specific enrollment record by ID. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the enrollment record" }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the enrollment record"
+          }
+        ],
         "responses": {
           "200": {
             "description": "Enrollment details",
-            "content": { "application/json": { "schema": { "$ref": "#/components/schemas/Enrollment" } } }
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enrollment"
+                }
+              }
+            }
           },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Enrollment not found" }
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Enrollment not found"
+          }
         }
       }
     },
@@ -885,113 +1995,180 @@
       "delete": {
         "summary": "Delete enrollment (admin)",
         "description": "Remove a student's enrollment from a course. This unenrolls the student. Administrators only.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "id", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the enrollment to delete" }],
-        "responses": {
-          "200": { "description": "Enrollment deleted successfully" },
-          "403": { "description": "Forbidden - admin required" },
-          "404": { "description": "Enrollment not found" }
-        }
-      }
-    },
-    "/api/enrollments/my-courses": {
-      "get": {
-        "summary": "Get courses for authenticated student",
-        "description": "Retrieve all courses that the authenticated student is currently enrolled in.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the enrollment to delete"
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Array of enrolled courses",
-            "content": { "application/json": { "schema": { "type": "array", "items": { "$ref": "#/components/schemas/Course" } } } }
+            "description": "Enrollment deleted successfully"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          },
+          "404": {
+            "description": "Enrollment not found"
           }
         }
       }
     },
-    "/api/attendances/session/{sessionId}/status": {
+    "/api/notifications/me": {
       "get": {
-        "summary": "Get presence status for a session",
-        "description": "Get a quick summary of the presence status (count of present, absent, and late students) for all students in a session. Requires teacher or admin role.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "sessionId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+        "summary": "Get my notifications",
+        "description": "Retrieve the authenticated user's notifications ordered by newest first. Each notification may reference a session (for session reminders).",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Presence status summary with counts",
+            "description": "Array of notifications for the current user",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "present": { "type": "integer", "description": "Number of present students" },
-                    "absent": { "type": "integer", "description": "Number of absent students" },
-                    "late": { "type": "integer", "description": "Number of late students" }
-                  },
-                  "example": { "present": 28, "absent": 5, "late": 2 }
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Notification"
+                  }
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - teacher or admin required" },
-          "404": { "description": "Session not found" }
-        }
+          "401": {
+            "description": "Not authenticated"
+          }
+        },
+        "tags": [
+          "Notifications"
+        ]
       }
     },
-    "/api/attendances/session/{sessionId}/stats": {
-      "get": {
-        "summary": "Get attendance statistics for a session",
-        "description": "Get detailed attendance statistics for a session including breakdown by status and percentage calculations. Requires teacher or admin role.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "sessionId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+    "/api/notifications/mark-as-read/{id}": {
+      "patch": {
+        "summary": "Mark a notification as read",
+        "description": "Mark a single notification (by id) as read for the authenticated user.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the notification"
+          }
+        ],
         "responses": {
           "200": {
-            "description": "Session attendance statistics with percentages",
+            "description": "Notification marked as read",
             "content": {
               "application/json": {
                 "schema": {
-                  "type": "object",
-                  "properties": {
-                    "present": { "type": "integer", "description": "Number of present students" },
-                    "absent": { "type": "integer", "description": "Number of absent students" },
-                    "late": { "type": "integer", "description": "Number of late students" },
-                    "total": { "type": "integer", "description": "Total number of enrolled students" },
-                    "presentPercentage": { "type": "number", "format": "float", "description": "Percentage of present students" },
-                    "absentPercentage": { "type": "number", "format": "float", "description": "Percentage of absent students" },
-                    "latePercentage": { "type": "number", "format": "float", "description": "Percentage of late students" }
-                  },
-                  "example": { "present": 28, "absent": 5, "late": 2, "total": 35, "presentPercentage": 80.0, "absentPercentage": 14.29, "latePercentage": 5.71 }
+                  "$ref": "#/components/schemas/Notification"
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - teacher or admin required" },
-          "404": { "description": "Session not found" }
+          "401": {
+            "description": "Not authenticated"
+          },
+          "404": {
+            "description": "Notification not found"
+          }
+        },
+        "tags": [
+          "Notifications"
+        ]
+      }
+    },
+    "/api/notifications/{id}": {
+      "delete": {
+        "tags": [
+          "Notifications"
+        ],
+        "summary": "Delete a notification",
+        "description": "Delete a specific notification by its ID. Only the owner or an administrator can delete it.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "id",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "Numeric ID of the notification to delete"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Notification deleted successfully"
+          },
+          "401": {
+            "description": "Not authenticated"
+          },
+          "403": {
+            "description": "Forbidden - cannot delete another user's notification"
+          },
+          "404": {
+            "description": "Notification not found"
+          }
         }
       }
     },
-    "/api/attendances/{sessionId}/stats/pdf": {
-      "get": {
-        "summary": "Generate attendance PDF report",
-        "description": "Generate a detailed PDF report of attendance statistics for a session, including summary statistics and student list with their attendance status. The file is returned as an attachment for download.",
-        "security": [{ "bearerAuth": [] }],
-        "parameters": [{ "name": "sessionId", "in": "path", "required": true, "schema": { "type": "integer" }, "description": "ID of the session" }],
+    "/api/notifications/clear": {
+      "delete": {
+        "summary": "Clear all notifications",
+        "description": "Delete all notifications for the authenticated user.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
-            "description": "PDF file generated and returned as attachment",
-            "content": {
-              "application/pdf": {
-                "schema": { "type": "string", "format": "binary", "description": "PDF document with filename format: session-{sessionId}-attendance.pdf" }
-              }
-            }
+            "description": "All notifications deleted for user"
           },
-          "404": { "description": "Session not found" },
-          "500": { "description": "Error generating PDF" }
-        }
+          "401": {
+            "description": "Not authenticated"
+          }
+        },
+        "tags": [
+          "Notifications"
+        ]
       }
     },
     "/api/dashboard/admin": {
       "get": {
         "summary": "Get admin dashboard data",
         "description": "Get comprehensive dashboard statistics for administrators. Includes total counts of users by role, courses, departments, sessions, and global attendance summary.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Admin dashboard statistics",
@@ -1000,33 +2177,66 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "totalStudents": { "type": "integer", "description": "Total number of student users" },
-                    "totalTeachers": { "type": "integer", "description": "Total number of teacher users" },
-                    "totalCourses": { "type": "integer", "description": "Total number of courses" },
-                    "totalDepartments": { "type": "integer", "description": "Total number of departments" },
-                    "totalSessions": { "type": "integer", "description": "Total number of sessions" },
+                    "totalStudents": {
+                      "type": "integer",
+                      "description": "Total number of student users"
+                    },
+                    "totalTeachers": {
+                      "type": "integer",
+                      "description": "Total number of teacher users"
+                    },
+                    "totalCourses": {
+                      "type": "integer",
+                      "description": "Total number of courses"
+                    },
+                    "totalDepartments": {
+                      "type": "integer",
+                      "description": "Total number of departments"
+                    },
+                    "totalSessions": {
+                      "type": "integer",
+                      "description": "Total number of sessions"
+                    },
                     "totals": {
                       "type": "object",
                       "properties": {
-                        "present": { "type": "integer", "description": "Total attendance records with 'present' status" },
-                        "absent": { "type": "integer", "description": "Total attendance records with 'absent' status" }
+                        "present": {
+                          "type": "integer",
+                          "description": "Total attendance records with 'present' status"
+                        },
+                        "absent": {
+                          "type": "integer",
+                          "description": "Total attendance records with 'absent' status"
+                        }
                       }
                     },
-                    "sessionsToday": { "type": "array", "description": "Array of sessions scheduled for today" }
+                    "sessionsToday": {
+                      "type": "array",
+                      "description": "Array of sessions scheduled for today"
+                    }
                   }
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - admin required" }
-        }
+          "403": {
+            "description": "Forbidden - admin required"
+          }
+        },
+        "tags": [
+          "Dashboard"
+        ]
       }
     },
     "/api/dashboard/teacher": {
       "get": {
         "summary": "Get teacher dashboard data",
         "description": "Get dashboard statistics for teachers teaching the authenticated user. Includes their courses, total enrolled students, and aggregate attendance statistics across all their courses.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Teacher dashboard statistics",
@@ -1035,30 +2245,54 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "totalCourses": { "type": "integer", "description": "Number of courses taught by this teacher" },
-                    "totalStudents": { "type": "integer", "description": "Total number of students enrolled in this teacher's courses" },
+                    "totalCourses": {
+                      "type": "integer",
+                      "description": "Number of courses taught by this teacher"
+                    },
+                    "totalStudents": {
+                      "type": "integer",
+                      "description": "Total number of students enrolled in this teacher's courses"
+                    },
                     "attendance": {
                       "type": "object",
                       "properties": {
-                        "present": { "type": "integer", "description": "Total 'present' attendances in this teacher's courses" },
-                        "absent": { "type": "integer", "description": "Total 'absent' attendances in this teacher's courses" }
+                        "present": {
+                          "type": "integer",
+                          "description": "Total 'present' attendances in this teacher's courses"
+                        },
+                        "absent": {
+                          "type": "integer",
+                          "description": "Total 'absent' attendances in this teacher's courses"
+                        }
                       }
                     },
-                    "courses": { "type": "array", "description": "Array of courses taught by this teacher with session details" }
+                    "courses": {
+                      "type": "array",
+                      "description": "Array of courses taught by this teacher with session details"
+                    }
                   }
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - teacher required" }
-        }
+          "403": {
+            "description": "Forbidden - teacher required"
+          }
+        },
+        "tags": [
+          "Dashboard"
+        ]
       }
     },
     "/api/dashboard/student": {
       "get": {
         "summary": "Get student dashboard data",
         "description": "Get dashboard statistics for the authenticated student. Includes enrolled courses, attendance history (present and absent counts), and detailed per-course statistics.",
-        "security": [{ "bearerAuth": [] }],
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
         "responses": {
           "200": {
             "description": "Student dashboard statistics",
@@ -1067,24 +2301,378 @@
                 "schema": {
                   "type": "object",
                   "properties": {
-                    "totalCourses": { "type": "integer", "description": "Number of courses this student is enrolled in" },
-                    "totalSessions": { "type": "integer", "description": "Total number of sessions across all courses" },
+                    "totalCourses": {
+                      "type": "integer",
+                      "description": "Number of courses this student is enrolled in"
+                    },
+                    "totalSessions": {
+                      "type": "integer",
+                      "description": "Total number of sessions across all courses"
+                    },
                     "attendance": {
                       "type": "object",
                       "properties": {
-                        "present": { "type": "integer", "description": "Total number of 'present' attendances" },
-                        "absent": { "type": "integer", "description": "Total number of 'absent' attendances" }
+                        "present": {
+                          "type": "integer",
+                          "description": "Total number of 'present' attendances"
+                        },
+                        "absent": {
+                          "type": "integer",
+                          "description": "Total number of 'absent' attendances"
+                        }
                       }
                     },
-                    "myCourses": { "type": "array", "description": "Array of courses the student is enrolled in" }
+                    "myCourses": {
+                      "type": "array",
+                      "description": "Array of courses the student is enrolled in"
+                    }
                   }
                 }
               }
             }
           },
-          "403": { "description": "Forbidden - student required" }
+          "403": {
+            "description": "Forbidden - student required"
+          }
+        },
+        "tags": [
+          "Dashboard"
+        ]
+      }
+    },
+    "/api/enrollments/create": {
+      "post": {
+        "summary": "Enroll a student in a course (admin)",
+        "description": "Register a student for a course. Administrators only. Provide student_id and course_id.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "requestBody": {
+          "required": true,
+          "content": {
+            "application/json": {
+              "schema": {
+                "type": "object",
+                "properties": {
+                  "student_id": {
+                    "type": "integer",
+                    "description": "ID of the student"
+                  },
+                  "course_id": {
+                    "type": "integer",
+                    "description": "ID of the course"
+                  }
+                },
+                "required": [
+                  "student_id",
+                  "course_id"
+                ]
+              }
+            }
+          }
+        },
+        "responses": {
+          "201": {
+            "description": "Student enrolled successfully",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "$ref": "#/components/schemas/Enrollment"
+                }
+              }
+            }
+          },
+          "400": {
+            "description": "Invalid input or already enrolled"
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          }
         }
       }
+    },
+    "/api/enrollments/all": {
+      "get": {
+        "summary": "List enrollments (admin)",
+        "description": "Retrieve a list of all course enrollments in the system. Administrators only.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Array of enrollments",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Enrollment"
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - admin required"
+          }
+        }
+      }
+    },
+    "/api/enrollments/my-courses": {
+      "get": {
+        "summary": "Get courses for authenticated student",
+        "description": "Retrieve all courses that the authenticated student is currently enrolled in.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Array of enrolled courses",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "array",
+                  "items": {
+                    "$ref": "#/components/schemas/Course"
+                  }
+                }
+              }
+            }
+          }
+        }
+      }
+    },
+    "/api/attendances/session/{sessionId}/status": {
+      "get": {
+        "summary": "Get presence status for a session",
+        "description": "Get a quick summary of the presence status (count of present, absent, and late students) for all students in a session. Requires teacher or admin role.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Presence status summary with counts",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "present": {
+                      "type": "integer",
+                      "description": "Number of present students"
+                    },
+                    "absent": {
+                      "type": "integer",
+                      "description": "Number of absent students"
+                    },
+                    "late": {
+                      "type": "integer",
+                      "description": "Number of late students"
+                    }
+                  },
+                  "example": {
+                    "present": 28,
+                    "absent": 5,
+                    "late": 2
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
+      }
+    },
+    "/api/attendances/session/{sessionId}/stats": {
+      "get": {
+        "summary": "Get attendance statistics for a session",
+        "description": "Get detailed attendance statistics for a session including breakdown by status and percentage calculations. Requires teacher or admin role.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "Session attendance statistics with percentages",
+            "content": {
+              "application/json": {
+                "schema": {
+                  "type": "object",
+                  "properties": {
+                    "present": {
+                      "type": "integer",
+                      "description": "Number of present students"
+                    },
+                    "absent": {
+                      "type": "integer",
+                      "description": "Number of absent students"
+                    },
+                    "late": {
+                      "type": "integer",
+                      "description": "Number of late students"
+                    },
+                    "total": {
+                      "type": "integer",
+                      "description": "Total number of enrolled students"
+                    },
+                    "presentPercentage": {
+                      "type": "number",
+                      "format": "float",
+                      "description": "Percentage of present students"
+                    },
+                    "absentPercentage": {
+                      "type": "number",
+                      "format": "float",
+                      "description": "Percentage of absent students"
+                    },
+                    "latePercentage": {
+                      "type": "number",
+                      "format": "float",
+                      "description": "Percentage of late students"
+                    }
+                  },
+                  "example": {
+                    "present": 28,
+                    "absent": 5,
+                    "late": 2,
+                    "total": 35,
+                    "presentPercentage": 80,
+                    "absentPercentage": 14.29,
+                    "latePercentage": 5.71
+                  }
+                }
+              }
+            }
+          },
+          "403": {
+            "description": "Forbidden - teacher or admin required"
+          },
+          "404": {
+            "description": "Session not found"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
+      }
+    },
+    "/api/attendances/{sessionId}/stats/pdf": {
+      "get": {
+        "summary": "Generate attendance PDF report",
+        "description": "Generate a detailed PDF report of attendance statistics for a session, including summary statistics and student list with their attendance status. The file is returned as an attachment for download.",
+        "security": [
+          {
+            "bearerAuth": []
+          }
+        ],
+        "parameters": [
+          {
+            "name": "sessionId",
+            "in": "path",
+            "required": true,
+            "schema": {
+              "type": "integer"
+            },
+            "description": "ID of the session"
+          }
+        ],
+        "responses": {
+          "200": {
+            "description": "PDF file generated and returned as attachment",
+            "content": {
+              "application/pdf": {
+                "schema": {
+                  "type": "string",
+                  "format": "binary",
+                  "description": "PDF document with filename format: session-{sessionId}-attendance.pdf"
+                }
+              }
+            }
+          },
+          "404": {
+            "description": "Session not found"
+          },
+          "500": {
+            "description": "Error generating PDF"
+          }
+        },
+        "tags": [
+          "Attendance"
+        ]
+      }
     }
-  }
+  },
+  "tags": [
+    {
+      "name": "Authentication",
+      "description": "User authentication and token management"
+    },
+    {
+      "name": "Users",
+      "description": "User management and profile operations"
+    },
+    {
+      "name": "Courses",
+      "description": "Course management"
+    },
+    {
+      "name": "Sessions",
+      "description": "Session/class schedule management"
+    },
+    {
+      "name": "Attendance",
+      "description": "Attendance marking and records"
+    },
+    {
+      "name": "Departments",
+      "description": "Academic department management"
+    },
+    {
+      "name": "Notifications",
+      "description": "User notifications and session reminders"
+    },
+    {
+      "name": "Dashboard",
+      "description": "Dashboard statistics for admins, teachers, and students"
+    }
+  ]
 }
