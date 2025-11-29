@@ -1101,7 +1101,7 @@
         }
       }
     },
-    "/api/notifications/my": {
+    "/api/notifications/me": {
       "get": {
         "summary": "Get my notifications",
         "description": "Retrieve the authenticated user's notifications ordered by newest first. Each notification may reference a session (for session reminders).",
