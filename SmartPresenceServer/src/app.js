@@ -9,6 +9,7 @@ import enrollmentRoutes from './routes/enrollement.routes.js';
 import dashboardRoutes from './routes/dashboard.routes.js';
 import notificationRoutes from './routes/notification.routes.js';
 import swaggerUi from 'swagger-ui-express';
+import { startSessionReminderCron } from './cron/sessionReminder.js';
 import fs from 'fs';
 
 // Load the OpenAPI spec JSON file
@@ -27,6 +28,8 @@ const app = express();
 app.use(express.json());
 // Middleware pour parser les URL encodées
 app.use(express.urlencoded({ extended: true }));
+
+startSessionReminderCron();
 
 // Routes
 app.use('/api/auth', authRouter);

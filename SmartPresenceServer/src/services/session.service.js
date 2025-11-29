@@ -9,7 +9,8 @@ class SessionService {
   async createSession(data) {
     const qrToken = generateQrToken();
 
-    return prisma.session.create({
+    // Create the session and include course info for notification messages
+    const session = await prisma.session.create({
       data: {
         course_id: data.course_id,
         teacher_id: data.teacher_id,
@@ -22,7 +23,96 @@ class SessionService {
         classroom: data.classroom,
         group: data.group,
       },
+      include: { course: true }
     });
+
+    // Notify enrolled students about the new session
+    try {
+      const enrolledStudents = await prisma.studentCourse.findMany({
+        where: { course_id: data.course_id },
+        include: { student: true }
+      });
+
+      const sessionDate = new Date(session.session_date).toLocaleDateString();
+      const sessionTime = `${new Date(session.start_time).toLocaleTimeString([], { hour: '2-digit', minute: '2-digit' })}`;
+
+      for (const enrollment of enrolledStudents) {
+        try {
+          await notificationService.sendNotification({
+            user_id: enrollment.student.id,
+            session_id: session.id,
+            title: "Nouvelle session programmée",
+            message: `Une nouvelle session pour le cours "${session.course.name}" est programmée le ${sessionDate} à ${sessionTime}.`,
+            type: "session_created"
+          });
+        } catch (err) {
+          console.error(`Error sending notification to user ${enrollment.student.id}:`, err);
+        }
+      }
+
+      // Optional: notify the teacher
+      if (session.teacher_id) {
+        try {
+          await notificationService.sendNotification({
+            user_id: session.teacher_id,
+            session_id: session.id,
+            title: "Session créée",
+            message: `La session pour le cours "${session.course.name}" a bien été créée pour le ${sessionDate} à ${sessionTime}.`,
+            type: "session_created"
+          });
+        } catch (err) {
+          console.error(`Error sending notification to teacher ${session.teacher_id}:`, err);
+        }
+      }
+    } catch (err) {
+      console.error("Error while notifying enrolled students:", err);
+    }
+
+    // If the session starts within 30 minutes, send the reminder notifications immediately
+    try {
+      const now = new Date();
+      const in30min = new Date(now.getTime() + 30 * 60000);
+      const sessionStart = new Date(session.start_time);
+      if (sessionStart <= in30min) {
+        // send reminders to enrolled students and teacher
+        const enrolledStudents2 = await prisma.studentCourse.findMany({
+          where: { course_id: data.course_id },
+          include: { student: true }
+        });
+
+        for (const enrollment of enrolledStudents2) {
+          try {
+            await notificationService.sendNotification({
+              user_id: enrollment.student.id,
+              session_id: session.id,
+              title: "Session bientôt",
+              message: `Votre session du cours "${session.course.name}" commence dans moins de 30 minutes.`,
+              type: "session_reminder"
+            });
+          } catch (err) {
+            console.error(`Error sending immediate reminder to user ${enrollment.student.id}:`, err);
+          }
+        }
+
+        if (session.teacher_id) {
+          try {
+            await notificationService.sendNotification({
+              user_id: session.teacher_id,
+              session_id: session.id,
+              title: "Session à venir",
+              message: `Rappel: Votre session de "${session.course.name}" commence dans 30 minutes. Assurez-vous que tout est prêt.`,
+              type: "session_reminder"
+            });
+          } catch (err) {
+            console.error(`Error sending immediate reminder to teacher ${session.teacher_id}:`, err);
+          }
+        }
+      }
+    } catch (err) {
+      console.error('Error while sending immediate session reminders:', err);
+    }
+
+    return session;
   }
 
   /**

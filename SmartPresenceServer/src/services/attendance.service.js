@@ -158,10 +158,39 @@ class AttendanceService {
 
   //  Mise à jour d'une présence
   async updateAttendance(id, data) {
-    return prisma.attendance.update({
+    // Récupérer l'enregistrement actuel
+    const existing = await prisma.attendance.findUnique({
+      where: { id: Number(id) },
+      include: { session: { include: { course: true } }, student: true }
+    });
+
+    if (!existing) {
+      throw new Error("Attendance record not found");
+    }
+
+    // Mettre à jour l'enregistrement
+    const updated = await prisma.attendance.update({
       where: { id: Number(id) },
       data
     });
+
+    // Si le statut a changé vers 'absent', envoyer une notification à l'étudiant
+    if (data.status && data.status.toString().toLowerCase() === "absent") {
+      try {
+        const courseName = existing.session?.course?.name || "le cours";
+        await notificationService.sendNotification(
+          existing.student_id,
+          "You are marked ABSENT",
+          `You missed the session for ${courseName}.`,
+          "attendance"
+        );
+      } catch (err) {
+        // ne pas faire échouer la mise à jour si l'envoi de notification échoue
+        console.error("Failed to send absent notification:", err);
+      }
+    }
+
+    return updated;
   }
 
   // Suppression d'une présence
