@@ -1,3 +1,9 @@
 @tailwind base;
 @tailwind components;
 @tailwind utilities;
+
+/* Small helpers to make forms look nicer */
+.input { @apply w-full border border-gray-200 rounded px-3 py-2 focus:outline-none focus:ring-2 focus:ring-indigo-200; }
+.btn { @apply px-3 py-1 rounded bg-gray-100 hover:bg-gray-200; }
+.btn-primary { @apply bg-indigo-600 text-white hover:bg-indigo-700; }
+.btn-sm { @apply px-2 py-1 text-sm rounded bg-gray-100; }
