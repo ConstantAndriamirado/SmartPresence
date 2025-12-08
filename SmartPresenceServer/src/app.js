@@ -10,6 +10,7 @@ import dashboardRoutes from './routes/dashboard.routes.js';
 import notificationRoutes from './routes/notification.routes.js';
 import swaggerUi from 'swagger-ui-express';
 import { startSessionReminderCron } from './cron/sessionReminder.js';
+import cors from 'cors';
 import fs from 'fs';
 
 // Load the OpenAPI spec JSON file
@@ -28,6 +29,15 @@ const app = express();
 app.use(express.json());
 // Middleware pour parser les URL encodées
 app.use(express.urlencoded({ extended: true }));
+
+// Enable CORS for specified origin
+app.use(cors(
+	{
+		origin: 'http://localhost:5173',
+		methods: ['GET', 'POST', 'PUT', 'DELETE', 'PATCH', 'OPTIONS'],
+		allowedHeaders: ['Content-Type', 'Authorization'],
+	}
+));
 
 startSessionReminderCron();
 
