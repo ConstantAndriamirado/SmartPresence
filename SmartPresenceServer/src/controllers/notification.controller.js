@@ -2,12 +2,30 @@ import notificationService from "../services/notification.service.js";
 
 class NotificationController {
 
+  async create(req, res) {
+    try {
+      const notification = await notificationService.sendNotification(req.body);
+      res.status(201).json({ data: notification });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+
+  async getAllNotifications(req, res) {
+    try {
+      const notifications = await notificationService.getAllNotifications();
+      res.json({ data: notifications });
+    } catch (err) {
+      res.status(500).json({ error: err.message });
+    }
+  }
+
   async myNotifications(req, res) {
     try {
       const notifications = await notificationService.getMyNotifications(req.user.id);
-      res.json(notifications);
+      res.json({ data: notifications });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
 
@@ -17,9 +35,9 @@ class NotificationController {
         Number(req.params.id),
         req.user.id
       );
-      res.json({ message: "Notification marked as read" });
+      res.json({ data: { message: "Notification marked as read" } });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
 
@@ -29,17 +47,17 @@ class NotificationController {
         Number(req.params.id),
         req.user.id
       );
-      res.json({ message: "Notification deleted" });
+      res.json({ data: { message: "Notification deleted" } });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
   async clearAll(req, res) {
     try {
       await notificationService.clearAll(req.user.id);
-      res.json({ message: "All notifications cleared" });
+      res.json({ data: { message: "All notifications cleared" } });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
 }

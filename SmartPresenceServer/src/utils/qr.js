@@ -28,7 +28,7 @@ export function validateQrToken(scannedToken, storedToken) {
 export function buildQrPayload(sessionId, token) {
   return {
     session_id: sessionId,
-    token: token,
+    qr_code_token: token,  // Changed from 'token' to match frontend expectations
     generated_at: new Date().toISOString(),
     expires_at: new Date(Date.now() + 5 * 60 * 1000).toISOString()
   };

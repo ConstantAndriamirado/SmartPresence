@@ -34,16 +34,19 @@ class DashboardService {
     ]);
 
     return {
-      totalStudents,
-      totalTeachers,
-      totalCourses,
-      totalDepartments,
-      totalSessions,
+      total_students: totalStudents,
+      total_teachers: totalTeachers,
+      total_courses: totalCourses,
+      total_departments: totalDepartments,
+      total_sessions: totalSessions,
+      attendance_rate: totalPresent + totalAbsent > 0 ? Math.round((totalPresent / (totalPresent + totalAbsent)) * 100) : 0,
       totals: {
         present: totalPresent,
         absent: totalAbsent
       },
-      sessionsToday
+      sessions_today: sessionsToday,
+      pending_enrollments: 0,
+      inactive_users: 0
     };
   }
 

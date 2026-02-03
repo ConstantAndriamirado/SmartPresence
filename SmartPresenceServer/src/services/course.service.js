@@ -6,6 +6,7 @@ export const courseService = {
       include: {
         department: true,
         teacher: { select: { id: true, full_name: true, email: true } },
+        studentCourses: true,
       },
       orderBy: { created_at: 'desc' },
     });
@@ -18,6 +19,7 @@ export const courseService = {
         department: true,
         teacher: { select: { id: true, full_name: true, email: true } },
         sessions: true,
+        studentCourses: true,
       },
     });
   },

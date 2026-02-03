@@ -9,10 +9,24 @@ export const SessionController =  {
   async create(req, res) {
     try {
       const session = await sessionService.createSession(req.body);
-      res.status(201).json(session);
+      res.status(201).json({ data: session });
     } catch (error) {
       console.error("Error creating session:", error);
       res.status(500).json({ error: "Erreur lors de la création de la séance" });
+    }
+  },
+
+  /**
+   * GET /sessions
+   * Récupérer toutes les séances (admin)
+   */
+  async getAllSessions(req, res) {
+    try {
+      const sessions = await sessionService.getAllSessions();
+      res.json({ data: sessions });
+    } catch (error) {
+      console.error("Error fetching sessions:", error);
+      res.status(500).json({ error: "Erreur lors de la récupération des séances" });
     }
   },
 
@@ -23,7 +37,7 @@ export const SessionController =  {
     try {
       const session = await sessionService.getSessionById(Number(req.params.id));
       if (!session) return res.status(404).json({ error: "Séance introuvable" });
-      res.json(session);
+      res.json({ data: session });
     } catch (error) {
       res.status(500).json({ error: "Erreur lors de la récupération" });
     }
@@ -36,7 +50,7 @@ export const SessionController =  {
   async getByCourse(req, res) {
     try {
       const sessions = await sessionService.getCourseSessions(Number(req.params.courseId));
-      res.json(sessions);
+      res.json({ data: sessions });
     } catch (error) {
       res.status(500).json({ error: "Erreur lors de la récupération" });
     }
@@ -56,7 +70,7 @@ export const SessionController =  {
       }
 
       const payload = buildQrPayload(session.id, session.qr_code_token);
-      res.json(payload);
+      res.json({ data: payload });
 
     } catch (error) {
       console.error("Error generating QR payload:", error);
@@ -74,7 +88,7 @@ export const SessionController =  {
       const session = await sessionService.regenerateQr(sessionId);
 
       const payload = buildQrPayload(session.id, session.qr_code_token);
-      res.json(payload);
+      res.json({ data: payload });
 
     } catch (error) {
       console.error("Error regenerating QR:", error);
@@ -87,7 +101,7 @@ export const SessionController =  {
     try {
       const sessionId = Number(req.params.id);
       const updatedSession = await sessionService.updateSession(sessionId, req.body);
-      res.json(updatedSession);
+      res.json({ data: updatedSession });
     } catch (error) {
       console.error("Error updating session:", error);
       res.status(500).json({ error: "Erreur lors de la mise à jour de la séance" });
@@ -100,7 +114,7 @@ export const SessionController =  {
       const sessionId = Number(req.params.id);
       const deletedByUserId = req.user?.id; // Récupérer l'ID de l'utilisateur authentifié
       const result = await sessionService.deleteSession(sessionId, deletedByUserId);
-      res.json(result);
+      res.json({ data: result });
     } catch (error) {
       console.error("Error deleting session:", error);
       res.status(500).json({ error: "Erreur lors de la suppression de la séance" });

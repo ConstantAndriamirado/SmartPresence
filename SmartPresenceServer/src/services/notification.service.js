@@ -71,6 +71,12 @@ class NotificationService {
     });
   }
 
+  async getAllNotifications() {
+    return prisma.notification.findMany({
+      orderBy: { created_at: "desc" }
+    });
+  }
+
   async markAsRead(id, user_id) {
     return prisma.notification.update({
       where: { id },

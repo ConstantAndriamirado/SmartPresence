@@ -13,56 +13,90 @@ class AttendanceService {
     where: { id: session_id },
     include: {
       teacher: true,
-      course: true
+      course: true,
+      group: true
     }
   });
 
   // Récupérer les infos de l'étudiant
   const student = await prisma.user.findUnique({
-    where: { id: student_id }
+    where: { id: student_id },
+    include: { group: true }
   });
 
   if (!session) throw new Error("Session not found");
 
   // 2. Vérifier si la session est active
+  // Permettre l'arrivée 30 minutes avant le début et jusqu'à la fin de la session
   const now = new Date();
-  if (now < session.start_time || now > session.end_time) {
-    throw new Error("Session is not currently active");
+  const thirtyMinutesBefore = new Date(session.start_time.getTime() - 30 * 60 * 1000);
+  
+  console.log('[SESSION TIME DEBUG]', {
+    now: now.toISOString(),
+    start_time: session.start_time,
+    end_time: session.end_time,
+    thirtyMinutesBefore: thirtyMinutesBefore.toISOString(),
+    isActive: now >= thirtyMinutesBefore && now <= session.end_time,
+    nowRaw: now,
+    startRaw: session.start_time,
+    endRaw: session.end_time
+  });
+  
+  if (now < thirtyMinutesBefore || now > session.end_time) {
+    throw new Error("Session is not currently active. You can mark attendance 30 minutes before the session starts.");
   }
 
   // 3. Vérifier QR code
+  console.log("QR CODE VERIFICATION:");
+  console.log("  Expected (from DB):", session.qr_code_token);
+  console.log("  Received:", qr_code_token);
+  console.log("  Match?", session.qr_code_token === qr_code_token);
+  
   if (session.qr_code_token !== qr_code_token) {
     throw new Error("Invalid QR code");
   }
 
-  // 4. Vérifier si étudiant inscrit
-  const enrollment = await prisma.studentCourse.findUnique({
-    where: {
-      student_id_course_id: {
-        student_id,
-        course_id: session.course_id
-      }
-    }
+  // 4. Vérifier si l'étudiant appartient au groupe de la session
+  // Récupérer le groupe de l'étudiant et le groupe de la session
+  const studentGroup = student.group_id;
+  const sessionGroup = session.group_id;
+
+  console.log('[GROUP VERIFICATION DEBUG]', {
+    studentId: student_id,
+    studentGroup: studentGroup,
+    sessionId: session_id,
+    sessionGroup: sessionGroup,
+    studentInGroup: studentGroup !== null && studentGroup !== undefined,
+    sessionHasGroup: sessionGroup !== null && sessionGroup !== undefined,
+    groupsMatch: studentGroup === sessionGroup
   });
 
-  if (!enrollment) {
-    throw new Error("You are not enrolled in this course");
+  // Si la session n'a pas de groupe assigné, permettre l'accès (cours ouvert)
+  // Sinon, vérifier que l'étudiant appartient au même groupe
+  if (sessionGroup && studentGroup !== sessionGroup) {
+    throw new Error("You are not enrolled in this group");
   }
 
-  // 5. Vérification localisation
-  if (!session.latitude || !session.longitude) {
-    throw new Error("Session location not configured");
-  }
+  // 5. Vérification localisation (optionnelle)
+  // Si la géolocalisation est disponible ET la session a une location configurée,
+  // vérifier la distance. Sinon, permettre l'attendance sans vérification de distance.
+  if (latitude !== null && longitude !== null && session.latitude && session.longitude) {
+    const distance = calculateDistance(
+      session.latitude,
+      session.longitude,
+      latitude,
+      longitude
+    );
 
-  const distance = calculateDistance(
-    session.latitude,
-    session.longitude,
-    latitude,
-    longitude
-  );
-
-  if (distance > 100) {
-    throw new Error("You are too far from the class location");
+    if (distance > 100) {
+      throw new Error("You are too far from the class location");
+    }
+  } else if ((latitude === null || longitude === null) && session.latitude && session.longitude) {
+    // Session has location but student couldn't provide coordinates
+    console.warn(`Student ${student_id} marked attendance without coordinates for session ${session_id}`);
+  } else {
+    // Session doesn't have location configured, allow attendance without distance check
+    console.log(`Session ${session_id} has no location configured, allowing attendance without distance check`);
   }
 
   // 6. Upload selfie si fourni
@@ -124,7 +158,19 @@ class AttendanceService {
     return prisma.attendance.findMany({
       where: { session_id: Number(sessionId) },
       include: {
-        student: { select: { id: true, full_name: true, email: true } }
+        student: {
+          select: {
+            id: true,
+            full_name: true,
+            email: true,
+            student_number: true,
+            gender: true,
+            group: true
+          }
+        },
+        session: {
+          include: { group: true }
+        }
       }
     });
   }
@@ -135,7 +181,10 @@ class AttendanceService {
       where: { student_id: Number(studentId) },
       include: {
         session: {
-          include: { course: true }
+          include: {
+            course: true,
+            group: true
+          }
         }
       }
     });
@@ -159,6 +208,8 @@ class AttendanceService {
   //  Mise à jour d'une présence
   async updateAttendance(id, data) {
     // Récupérer l'enregistrement actuel
+    console.log("updateAttendance called with:", { id, data });
+    
     const existing = await prisma.attendance.findUnique({
       where: { id: Number(id) },
       include: { session: { include: { course: true } }, student: true }

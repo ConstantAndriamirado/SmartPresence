@@ -1,10 +1,10 @@
-import React, { useContext, useState } from 'react';
+import React, { useState } from 'react';
 import { useNavigate, Link } from 'react-router-dom';
 import AuthForm from '../components/AuthForm';
-import AuthContext from '../context/AuthContext';
+import { useAuth } from '../hooks';
 
 const Login = () => {
-  const { login } = useContext(AuthContext);
+  const { login } = useAuth();
   const nav = useNavigate();
   const [err, setErr] = useState(null);
   const [loading, setLoading] = useState(false);
@@ -13,10 +13,12 @@ const Login = () => {
     setErr(null);
     setLoading(true);
     try {
-      await login(payload);
+      await login(payload.email, payload.password);
       nav('/dashboard');
     } catch (e) {
-      setErr(e.message);
+      // Already handled by AuthContext
+      const errorMessage = e.response?.data?.message || e.message || 'Connexion échouée. Veuillez vérifier vos identifiants.';
+      setErr(errorMessage);
     } finally {
       setLoading(false);
     }

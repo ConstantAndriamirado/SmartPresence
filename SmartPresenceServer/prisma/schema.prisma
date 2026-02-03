@@ -32,14 +32,18 @@ enum AttendanceStatus {
 // ======================================================
 
 model User {
-  id            Int             @id @default(autoincrement())
-  full_name     String
-  email         String          @unique
-  password_hash String
-  role          Role
-  photo_url     String?
-  created_at    DateTime        @default(now())
-  updated_at    DateTime        @updatedAt
+  id              Int             @id @default(autoincrement())
+  full_name       String
+  email           String          @unique
+  password_hash   String
+  role            Role
+  photo_url       String?
+  student_number  String?         @unique  // Format: "1428H" or "1428F"
+  gender          String?         // "H" or "F"
+  group_id        Int?            // For students: their classroom group
+  department_id   Int?            // For teachers: their department
+  created_at      DateTime        @default(now())
+  updated_at      DateTime        @updatedAt
 
   // Relations
   courses        Course[]        @relation("TeacherCourses")
@@ -47,7 +51,9 @@ model User {
   sessions       Session[]       @relation("TeacherSessions")
   attendances    Attendance[]
   notifications  Notification[]
-  refreshTokens  RefreshToken[]  // <-- ajout de la relation
+  refreshTokens  RefreshToken[]
+  group          Group?          @relation(fields: [group_id], references: [id])
+  department     Department?     @relation(fields: [department_id], references: [id])
 }
 
 model Department {
@@ -55,6 +61,18 @@ model Department {
   name        String    @unique
   description String?
   courses     Course[]
+  teachers    User[]     // Teachers in this department
+  groups      Group[]    // Groups in this department
+}
+
+model Classroom {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique
+  capacity    Int?
+  location    String?
+  description String?
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
 }
 
 model Course {
@@ -91,6 +109,7 @@ model Session {
   id             Int             @id @default(autoincrement())
   course_id      Int
   teacher_id     Int?
+  group_id       Int?            // Which group(s) attend this session
   session_date   DateTime
   start_time     DateTime
   end_time       DateTime
@@ -99,10 +118,10 @@ model Session {
   longitude      Float?
   created_at     DateTime        @default(now())
   classroom      String?        
-  group          String?
 
   course         Course          @relation(fields: [course_id], references: [id])
   teacher        User?           @relation("TeacherSessions", fields: [teacher_id], references: [id])
+  group          Group?          @relation(fields: [group_id], references: [id])
   attendances    Attendance[]
   notifications  Notification[]
 }
@@ -143,6 +162,20 @@ model Setting {
   id    Int    @id @default(autoincrement())
   key   String @unique
   value String
+}
+
+model Group {
+  id          Int       @id @default(autoincrement())
+  name        String    @unique  // "Group A", "2nd year", etc.
+  description String?
+  department_id Int?     // Which department this group belongs to
+  created_at  DateTime  @default(now())
+  updated_at  DateTime  @updatedAt
+
+  // Relations
+  students    User[]    // Students in this group
+  sessions    Session[] // Sessions for this group
+  department  Department? @relation(fields: [department_id], references: [id])
 }
 
 // ======================================================

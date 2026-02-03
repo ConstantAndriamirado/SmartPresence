@@ -16,12 +16,13 @@ export async function markMissingAttendances({ windowMinutes = 15 } = {}) {
         end_time: { gte: windowStart, lte: now }
       },
       include: {
-        course: { include: { studentCourses: { include: { student: true } } } }
+        group: { include: { students: true } }
       }
     });
 
     for (const session of sessions) {
-      const enrolled = session.course?.studentCourses || [];
+      // Get students in the session's group
+      const enrolled = session.group?.students || [];
 
       // Get existing attendance student_ids for this session
       const existing = await prisma.attendance.findMany({
@@ -30,8 +31,7 @@ export async function markMissingAttendances({ windowMinutes = 15 } = {}) {
       });
       const existingIds = new Set(existing.map(e => e.student_id));
 
-      for (const sc of enrolled) {
-        const student = sc.student;
+      for (const student of enrolled) {
         if (!student) continue;
 
         if (existingIds.has(student.id)) {

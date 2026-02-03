@@ -5,7 +5,21 @@ import { authorizeRoles } from '../middlewares/role.middleware.js';
 
 const router = express.Router();
 
+// Get all sessions (admin and teachers)
+router.get(
+  '/',
+  authenticateToken,
+  authorizeRoles('admin', 'teacher'),
+  SessionController.getAllSessions || SessionController.getByCourse // Fallback
+);
+
 // TEACHER : créer séance
+router.post(
+  '/',
+  authenticateToken,
+  authorizeRoles('teacher', 'admin'),
+  SessionController.create
+);
 router.post(
   '/create',
   authenticateToken,
@@ -23,6 +37,13 @@ router.get(
 // Détails d'une séance
 router.get(
   '/details/:id',
+  authenticateToken,
+  SessionController.getOne
+);
+
+// Support legacy frontend path /sessions/:id -> renvoie détails
+router.get(
+  '/:id',
   authenticateToken,
   SessionController.getOne
 );
@@ -45,6 +66,12 @@ router.patch(
 
 // Edit session
 router.put(
+  '/:id',
+  authenticateToken,
+  authorizeRoles('teacher', 'admin'),
+  SessionController.updateSession
+);
+router.put(
   '/edit/:id',
   authenticateToken,
   authorizeRoles('teacher', 'admin'),
@@ -52,6 +79,12 @@ router.put(
 );
 
 // Delete session
+router.delete(
+  '/:id',
+  authenticateToken,
+  authorizeRoles('admin' , 'teacher'),
+  SessionController.deleteSession
+);
 router.delete(
   '/delete/:id',
   authenticateToken,

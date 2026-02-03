@@ -10,6 +10,10 @@ router.get('/me', authenticateToken, userController.getProfile);
 router.put('/me', authenticateToken, userController.updateProfile);
 
 //  Routes réservées à l'admin
+// Support pagination (limit and offset as query params)
+// Support role filtering (role as query param)
+router.get('/', authenticateToken, authorizeRoles('admin'), userController.getAllUsers);
+// Keep /all for backward compatibility
 router.get('/all', authenticateToken, authorizeRoles('admin'), userController.getAllUsers);
 router.get('/:id', authenticateToken, authorizeRoles('admin'), userController.getUserById);
 router.post('/create-user', authenticateToken, authorizeRoles('admin'), userController.createUser);

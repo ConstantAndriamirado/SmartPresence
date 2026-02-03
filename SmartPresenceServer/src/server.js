@@ -4,8 +4,8 @@ import markMissingAttendances from './cron/markMissingAttendance.js';
 
 const PORT = process.env.PORT || 4000;
 
-app.listen(PORT, () => {
-  console.log(`Serveur démarré sur http://localhost:${PORT}`);
+app.listen(PORT, '0.0.0.0', () => {
+  console.log(`Serveur démarré sur le réseau sur le port ${PORT}`);
 
   // Schedule missing-attendance marker to run every minute
   // It marks students as absent for sessions that ended in the last 15 minutes

@@ -139,6 +139,16 @@ class EnrollmentService {
   });
 }
 
+  async getEnrollmentsByCourse(course_id) {
+    return prisma.studentCourse.findMany({
+      where: { course_id: Number(course_id) },
+      include: {
+        student: true,
+        course: true
+      }
+    });
+  }
+
 }
 
 

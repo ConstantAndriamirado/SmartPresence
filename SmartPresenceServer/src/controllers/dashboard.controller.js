@@ -5,9 +5,9 @@ class DashboardController {
   async adminDashboard(req, res) {
     try {
       const data = await dashboardService.adminStats();
-      res.json(data);
+      res.json({ data });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
 
@@ -16,9 +16,9 @@ class DashboardController {
       const teacher_id = req.user.id;
 
       const data = await dashboardService.teacherStats(teacher_id);
-      res.json(data);
+      res.json({ data });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
 
@@ -27,9 +27,9 @@ class DashboardController {
       const student_id = req.user.id;
 
       const data = await dashboardService.studentStats(student_id);
-      res.json(data);
+      res.json({ data });
     } catch (err) {
-      res.status(400).json({ error: err.message });
+      res.status(500).json({ error: err.message });
     }
   }
 

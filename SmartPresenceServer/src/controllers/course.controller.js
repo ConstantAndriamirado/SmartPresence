@@ -5,7 +5,7 @@ export const courseController = {
   async getCourses(req, res) {
     try {
       const courses = await courseService.getAllCourses();
-      res.json(courses);
+      res.json({ data: courses });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: 'Erreur lors de la récupération des cours.' });
@@ -16,7 +16,7 @@ export const courseController = {
     try {
       const course = await courseService.getCourseById(req.params.id);
       if (!course) return res.status(404).json({ error: 'Cours introuvable.' });
-      res.json(course);
+      res.json({ data: course });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: 'Erreur serveur.' });
@@ -36,7 +36,7 @@ export const courseController = {
         teacher_id: req.user.id,
       });
 
-      res.status(201).json(course);
+      res.status(201).json({ data: course });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: 'Erreur lors de la création du cours.' });
@@ -56,7 +56,7 @@ export const courseController = {
       }
 
       const updated = await courseService.updateCourse(id, req.body);
-      res.json(updated);
+      res.json({ data: updated });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: 'Erreur lors de la mise à jour du cours.' });
@@ -76,7 +76,7 @@ export const courseController = {
       }
 
       await courseService.deleteCourse(id);
-      res.json({ message: 'Cours supprimé avec succès.' });
+      res.json({ data: { message: 'Cours supprimé avec succès.' } });
     } catch (err) {
       console.error(err);
       res.status(500).json({ error: 'Erreur lors de la suppression du cours.' });

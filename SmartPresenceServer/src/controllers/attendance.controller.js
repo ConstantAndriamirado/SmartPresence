@@ -10,17 +10,31 @@ class AttendanceController {
     let { session_id, qr_code_token, latitude, longitude } = req.body;
     const student_id = req.user.id;
 
+    // LOG: See what we received
+    console.log("=== MARK ATTENDANCE REQUEST ===");
+    console.log("Body received:", req.body);
+    console.log("Headers:", { 'content-type': req.headers['content-type'], 'authorization': req.headers['authorization'] ? 'Bearer ***' : 'MISSING' });
+    console.log("User:", { id: student_id, role: req.user.role });
+    console.log("Raw values:", { session_id, qr_code_token, latitude, longitude });
+
     // Convertir les champs numériques
     const sessionId = parseInt(session_id, 10);
-    const lat = parseFloat(latitude);
-    const lon = parseFloat(longitude);
+    const lat = latitude ? parseFloat(latitude) : null;
+    const lon = longitude ? parseFloat(longitude) : null;
+
+    console.log("Parsed values:", { sessionId, lat, lon, isSessionIdNaN: isNaN(sessionId) });
 
     if (isNaN(sessionId)) {
+      console.error("ERROR: session_id is not a valid integer:", session_id);
       return res.status(400).json({ error: "session_id must be an integer" });
     }
 
-    if (isNaN(lat) || isNaN(lon)) {
-      return res.status(400).json({ error: "Invalid latitude or longitude" });
+    // Validate coordinates only if provided
+    if ((latitude !== null && latitude !== undefined) || (longitude !== null && longitude !== undefined)) {
+      if (isNaN(lat) || isNaN(lon)) {
+        console.error("ERROR: Invalid latitude or longitude:", { latitude, longitude, lat, lon });
+        return res.status(400).json({ error: "Invalid latitude or longitude" });
+      }
     }
 
     // Récupération du buffer de selfie si envoyé
@@ -35,21 +49,29 @@ class AttendanceController {
       selfieBuffer,
     });
 
-    return res.status(201).json(attendance);
+    console.log("SUCCESS: Attendance marked:", { attendance_id: attendance.id });
+    return res.status(201).json({ data: attendance });
 
   } catch (error) {
-    console.error("Attendance Mark Error:", error);
+    console.error("Attendance Mark Error:", error.message);
+    console.error("Stack:", error.stack);
     return res.status(400).json({ error: error.message });
   }
 }
 
-
   // Liste par session
   async getBySession(req, res) {
     try {
-      const attendances = await attendanceService.getBySession(req.params.sessionId);
-      res.json(attendances);
+      const sessionId = Number(req.params.sessionId);
+      
+      if (isNaN(sessionId)) {
+        return res.status(400).json({ error: "sessionId must be a valid number" });
+      }
+      
+      const attendances = await attendanceService.getBySession(sessionId);
+      res.json({ data: attendances });
     } catch (err) {
+      console.error("getBySession Error:", err);
       res.status(400).json({ error: err.message });
     }
   }
@@ -57,9 +79,16 @@ class AttendanceController {
   // Historique étudiant
   async getByStudent(req, res) {
     try {
-      const attendances = await attendanceService.getByStudent(req.params.studentId);
-      res.json(attendances);
+      const studentId = Number(req.params.studentId);
+      
+      if (isNaN(studentId)) {
+        return res.status(400).json({ error: "studentId must be a valid number" });
+      }
+      
+      const attendances = await attendanceService.getByStudent(studentId);
+      res.json({ data: attendances });
     } catch (err) {
+      console.error("getByStudent Error:", err);
       res.status(400).json({ error: err.message });
     }
   }
@@ -67,9 +96,16 @@ class AttendanceController {
   // Présence par cours
   async getByCourse(req, res) {
     try {
-      const attendances = await attendanceService.getByCourse(req.params.courseId);
-      res.json(attendances);
+      const courseId = Number(req.params.courseId);
+      
+      if (isNaN(courseId)) {
+        return res.status(400).json({ error: "courseId must be a valid number" });
+      }
+      
+      const attendances = await attendanceService.getByCourse(courseId);
+      res.json({ data: attendances });
     } catch (err) {
+      console.error("getByCourse Error:", err);
       res.status(400).json({ error: err.message });
     }
   }
@@ -77,9 +113,18 @@ class AttendanceController {
   // Mise à jour
   async update(req, res) {
     try {
-      const attendance = await attendanceService.updateAttendance(req.params.id, req.body);
-      res.json(attendance);
+      const attendanceId = Number(req.params.id);
+      
+      if (isNaN(attendanceId)) {
+        return res.status(400).json({ error: "attendanceId must be a valid number" });
+      }
+      
+      console.log("UPDATE ATTENDANCE:", { attendanceId, body: req.body });
+      
+      const attendance = await attendanceService.updateAttendance(attendanceId, req.body);
+      res.json({ data: attendance });
     } catch (err) {
+      console.error("update Error:", err);
       res.status(400).json({ error: err.message });
     }
   }

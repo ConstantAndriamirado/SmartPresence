@@ -1,27 +1,53 @@
 import prisma from '../db/prismaClient.js';
 import { generateQrToken } from "../utils/qr.js";
+import { getSessionStatus } from "../utils/session.js";
 import notificationService from "./notification.service.js";
 
 class SessionService {
+  /**
+   * Ajoute le statut à une session
+   */
+  _addSessionStatus(session) {
+    if (!session) return session;
+    return {
+      ...session,
+      status: getSessionStatus(session.start_time, session.end_time)
+    };
+  }
+
+  /**
+   * Ajoute le statut à plusieurs sessions
+   */
+  _addStatusToSessions(sessions) {
+    return sessions.map(session => this._addSessionStatus(session));
+  }
+
   /**
    * Création d'une séance avec génération du QR Token
    */
   async createSession(data) {
     const qrToken = generateQrToken();
 
+    // Extract session_date from start_time if not provided
+    let session_date = data.session_date;
+    if (!session_date && data.start_time) {
+      // Extract just the date part from start_time (format: YYYY-MM-DDTHH:mm)
+      session_date = new Date(data.start_time);
+    }
+
     // Create the session and include course info for notification messages
     const session = await prisma.session.create({
       data: {
-        course_id: data.course_id,
+        course_id: Number(data.course_id),
         teacher_id: data.teacher_id,
-        session_date: data.session_date,
+        session_date: session_date,
         start_time: data.start_time,
         end_time: data.end_time,
         latitude: data.latitude,
         longitude: data.longitude,
         qr_code_token: qrToken,
-        classroom: data.classroom,
-        group: data.group,
+        classroom: data.classroom || data.room,
+        group_id: data.group_id ? Number(data.group_id) : null,
       },
       include: { course: true }
     });
@@ -115,23 +141,37 @@ class SessionService {
     return session;
   }
 
-  /**
-   * Récupérer les sessions d’un cours spécifique
+  /**   * Récupérer toutes les sessions
+   */
+  async getAllSessions() {
+    const sessions = await prisma.session.findMany({
+      include: {
+        course: true,
+        teacher: { select: { id: true, full_name: true, email: true } }
+      },
+      orderBy: { session_date: "desc" }
+    });
+    return this._addStatusToSessions(sessions);
+  }
+
+  /**   * Récupérer les sessions d’un cours spécifique
    */
   async getCourseSessions(courseId) {
-    return prisma.session.findMany({
+    const sessions = await prisma.session.findMany({
       where: { course_id: courseId },
       orderBy: { session_date: "desc" },
     });
+    return this._addStatusToSessions(sessions);
   }
 
   /**
    * Récupérer une séance spécifique
    */
   async getSessionById(sessionId) {
-    return prisma.session.findUnique({
+    const session = await prisma.session.findUnique({
       where: { id: sessionId },
     });
+    return this._addSessionStatus(session);
   }
 
   /**

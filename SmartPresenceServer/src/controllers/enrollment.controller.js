@@ -7,16 +7,16 @@ class EnrollmentController {
 
       const result = await enrollmentService.enrollStudent(req.user, student_id, course_id);
 
-      res.status(201).json(result);
+      res.status(201).json({ data: result });
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      res.status(500).json({ error: error.message });
     }
   }
 
   async getAll(req, res) {
     try {
       const data = await enrollmentService.getEnrollments();
-      res.json(data);
+      res.json({ data });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }
@@ -27,18 +27,18 @@ class EnrollmentController {
       const row = await enrollmentService.getEnrollmentById(req.params.id);
       if (!row) return res.status(404).json({ error: "Enrollment not found" });
 
-      res.json(row);
+      res.json({ data: row });
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      res.status(500).json({ error: error.message });
     }
   }
 
   async delete(req, res) {
     try {
       await enrollmentService.deleteEnrollment(req.params.id);
-      res.json({ message: "Enrollment removed successfully" });
+      res.json({ data: { message: "Enrollment removed successfully" } });
     } catch (error) {
-      res.status(400).json({ error: error.message });
+      res.status(500).json({ error: error.message });
     }
   }
 
@@ -76,12 +76,22 @@ class EnrollmentController {
       };
     });
 
-    res.json(result);
+    res.json({ data: result });
 
   } catch (error) {
     res.status(400).json({ error: error.message });
   }
 }
+
+  async getByCourse(req, res) {
+    try {
+      const courseId = req.params.courseId;
+      const data = await enrollmentService.getEnrollmentsByCourse(courseId);
+      res.json({ data });
+    } catch (error) {
+      res.status(500).json({ error: error.message });
+    }
+  }
 
 }
 
