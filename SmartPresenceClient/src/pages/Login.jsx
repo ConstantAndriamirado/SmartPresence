@@ -104,13 +104,15 @@ const Login = () => {
             )}
 
             <AuthForm mode="login" onSubmit={handleSubmit} loading={loading} />
-
+            <p className='mt-10'></p>
+            {/*
             <p className="mt-7 text-center text-slate-400 text-sm">
               Pas encore de compte ?{' '}
               <Link to="/register" className="text-indigo-400 hover:text-indigo-300 font-medium">
                 S'inscrire →
               </Link>
             </p>
+            */}
           </div>
         </div>
 

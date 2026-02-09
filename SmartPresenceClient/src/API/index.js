@@ -1,4 +1,4 @@
-import client from './API/client';
+import client from '../API/client';
 
 // Helper function to safely extract data from response
 const extractData = (response) => {
