@@ -52,6 +52,37 @@ class SessionService {
       include: { course: true }
     });
 
+    // Auto-enroll students from the group to the course if not already enrolled
+    if (data.group_id) {
+      try {
+        const groupStudents = await prisma.user.findMany({
+          where: { group_id: Number(data.group_id), role: 'student' }
+        });
+
+        for (const student of groupStudents) {
+          const existingEnrollment = await prisma.studentCourse.findUnique({
+            where: {
+              student_id_course_id: {
+                student_id: student.id,
+                course_id: Number(data.course_id)
+              }
+            }
+          });
+
+          if (!existingEnrollment) {
+            await prisma.studentCourse.create({
+              data: {
+                student_id: student.id,
+                course_id: Number(data.course_id)
+              }
+            });
+          }
+        }
+      } catch (err) {
+        console.error("Error auto-enrolling students:", err);
+      }
+    }
+
     // Notify enrolled students about the new session
     try {
       const enrolledStudents = await prisma.studentCourse.findMany({
@@ -147,7 +178,8 @@ class SessionService {
     const sessions = await prisma.session.findMany({
       include: {
         course: true,
-        teacher: { select: { id: true, full_name: true, email: true } }
+        teacher: { select: { id: true, full_name: true, email: true } },
+        group: true,
       },
       orderBy: { session_date: "desc" }
     });

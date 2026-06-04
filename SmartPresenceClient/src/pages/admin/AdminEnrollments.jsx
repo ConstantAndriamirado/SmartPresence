@@ -4,13 +4,13 @@ import Card from '../../components/common/Card';
 import DataTable from '../../components/admin/DataTable';
 import FormModal from '../../components/admin/FormModal';
 import Toast from '../../components/common/Toast';
-import { enrollmentsAPI, coursesAPI, usersAPI, getErrorMessage } from '../../api';
+import { enrollmentsAPI, coursesAPI, groupsAPI, getErrorMessage } from '../../api';
 import { Plus } from 'lucide-react';
 
 const AdminEnrollments = () => {
   const [enrollments, setEnrollments] = useState([]);
   const [courses, setCourses] = useState([]);
-  const [students, setStudents] = useState([]);
+  const [groups, setGroups] = useState([]);
   const [loading, setLoading] = useState(true);
   const [toast, setToast] = useState(null);
   const [showModal, setShowModal] = useState(false);
@@ -22,14 +22,14 @@ const AdminEnrollments = () => {
   const loadData = async () => {
     setLoading(true);
     try {
-      const [enrollData, courseData, studentData] = await Promise.all([
+      const [enrollData, courseData, groupData] = await Promise.all([
         enrollmentsAPI.all(),
         coursesAPI.all(),
-        usersAPI.byRole('student'),
+        groupsAPI.all(),
       ]);
       setEnrollments(enrollData);
       setCourses(courseData);
-      setStudents(studentData);
+      setGroups(groupData);
     } catch (err) {
       const errorMsg = getErrorMessage(err);
       setToast({ type: 'error', message: `Erreur: ${errorMsg}` });
@@ -64,11 +64,11 @@ const AdminEnrollments = () => {
 
   const enrollmentFields = [
     {
-      name: 'student_id',
-      label: 'Étudiant',
+      name: 'group_id',
+      label: 'Groupe',
       type: 'select',
       required: true,
-      options: students.map(s => ({ label: s.full_name, value: s.id })),
+      options: groups.map(g => ({ label: g.name, value: g.id })),
     },
     {
       name: 'course_id',
@@ -77,13 +77,42 @@ const AdminEnrollments = () => {
       required: true,
       options: courses.map(c => ({ label: c.name, value: c.id })),
     },
+    {
+      name: 'session_date',
+      label: 'Date du cours',
+      type: 'date',
+      required: true,
+    },
+    {
+      name: 'start_time',
+      label: 'Heure de début',
+      type: 'time',
+      required: true,
+    },
+    {
+      name: 'end_time',
+      label: 'Heure de fin',
+      type: 'time',
+      required: true,
+    },
   ];
+
+  const formatTime = (value) => {
+    if (!value) return 'N/A';
+    try {
+      return new Date(value).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      return 'N/A';
+    }
+  };
 
   const displayedEnrollments = enrollments.map(e => ({
     ...e,
-    student_name: e.student?.full_name || 'N/A',
+    group_name: e.group?.name || 'N/A',
     course_name: e.course?.name || 'N/A',
-    enrollment_date: new Date(e.created_at).toLocaleDateString('fr-FR'),
+    session_date: e.session_date ? new Date(e.session_date).toLocaleDateString('fr-FR') : 'N/A',
+    start_time: formatTime(e.start_time),
+    end_time: formatTime(e.end_time),
   }));
 
   return (
@@ -91,24 +120,26 @@ const AdminEnrollments = () => {
       <div className="max-w-7xl mx-auto">
         <div className="flex justify-between items-center mb-8">
           <div>
-            <h1 className="text-3xl font-bold text-white mb-2">Gestion des Inscriptions</h1>
-            <p className="text-gray-400">Inscrire et gérer les étudiants dans les cours</p>
+            <h1 className="text-3xl font-bold text-white mb-2">Gestion des Sessions de Cours</h1>
+            <p className="text-gray-400">Créer des sessions pour les groupes dans les cours</p>
           </div>
           <button
             onClick={() => setShowModal(true)}
             className="flex items-center gap-2 px-6 py-3 bg-indigo-600 hover:bg-indigo-700 text-white rounded-lg transition"
           >
             <Plus className="w-5 h-5" />
-            Nouvelle inscription
+            Nouvelle session
           </button>
         </div>
 
         {/* Enrollments Table */}
         <DataTable
           columns={[
-            { key: 'student_name', label: 'Étudiant' },
+            { key: 'group_name', label: 'Groupe' },
             { key: 'course_name', label: 'Cours' },
-            { key: 'enrollment_date', label: 'Date inscription' },
+            { key: 'session_date', label: 'Date' },
+            { key: 'start_time', label: 'Début' },
+            { key: 'end_time', label: 'Fin' },
           ]}
           data={displayedEnrollments}
           isLoading={loading}
@@ -118,11 +149,11 @@ const AdminEnrollments = () => {
         {/* Form Modal */}
         <FormModal
           isOpen={showModal}
-          title="Nouvelle inscription"
+          title="Nouvelle session de cours"
           fields={enrollmentFields}
           onSubmit={handleCreate}
           onClose={() => setShowModal(false)}
-          submitLabel="Inscrire"
+          submitLabel="Créer session"
         />
 
         {toast && <Toast message={toast.message} type={toast.type} />}

@@ -86,12 +86,24 @@ const AdminSessions = () => {
     }
   };
 
+  const formatTime = (value) => {
+    if (!value) return 'N/A';
+    try {
+      return new Date(value).toLocaleTimeString('en-US', { hour: '2-digit', minute: '2-digit' });
+    } catch {
+      return 'N/A';
+    }
+  };
+
   const displayedSessions = sessions.map(s => ({
     ...s,
     course_name: s.course?.name || 'N/A',
-    teacher_name: s.course?.teacher?.full_name || 'N/A',
-    start_time_formatted: new Date(s.start_time).toLocaleString('fr-FR'),
-    status_label: s.is_active ? '🔴 Actif' : '📅 Inactif',
+    teacher_name: s.teacher?.full_name || s.course?.teacher?.full_name || 'N/A',
+    group_name: s.group?.name || 'N/A',
+    session_date: s.session_date ? new Date(s.session_date).toLocaleDateString('fr-FR') : 'N/A',
+    start_time_formatted: formatTime(s.start_time),
+    end_time_formatted: formatTime(s.end_time),
+    status_label: s.status || (s.is_active ? '🔴 Actif' : '📅 Inactif'),
   }));
 
   return (
@@ -137,7 +149,10 @@ const AdminSessions = () => {
           columns={[
             { key: 'course_name', label: 'Cours' },
             { key: 'teacher_name', label: 'Professeur' },
-            { key: 'start_time_formatted', label: 'Date et heure' },
+            { key: 'group_name', label: 'Groupe' },
+            { key: 'session_date', label: 'Date' },
+            { key: 'start_time_formatted', label: 'Début' },
+            { key: 'end_time_formatted', label: 'Fin' },
             { key: 'room', label: 'Salle' },
             { key: 'status_label', label: 'Statut' },
           ]}

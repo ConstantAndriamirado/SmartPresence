@@ -5,6 +5,7 @@ import Card from '../../components/common/Card';
 import QRScanner from '../../components/common/QRScanner';
 import Toast from '../../components/common/Toast';
 import { attendancesAPI, getErrorMessage } from '../../api';
+import { useRef } from 'react';
 
 const ScanQR = () => {
   const navigate = useNavigate();
@@ -12,6 +13,8 @@ const ScanQR = () => {
   const [toast, setToast] = useState(null);
   const [scanResult, setScanResult] = useState(null);
   const [scanInProgress, setScanInProgress] = useState(true);
+  const [loadingStep, setLoadingStep] = useState('');
+  const loadingTimeoutRef = useRef(null);
 
   // Get geolocation
   useEffect(() => {
@@ -26,11 +29,23 @@ const ScanQR = () => {
   const handleScanSuccess = async (qrData) => {
     setScanInProgress(false);
     setIsLoading(true);
+    setLoadingStep('Connexion au serveur...');
+
+    // Set a timeout to detect if the request is taking too long
+    const timeoutId = setTimeout(() => {
+      if (isLoading) {
+        setLoadingStep('⚠️ Connexion lente... Vérifiez votre connexion réseau (IP: 192.168.137.1:4000)');
+      }
+    }, 5000);
+
+    loadingTimeoutRef.current = timeoutId;
 
     try {
       // Parse QR data - format: session_id:qr_token
       // or it could be a full URL, so we need to extract these values
       let sessionId, qrToken;
+
+      setLoadingStep('Décodage du QR code...');
 
       // Try to parse as JSON first (in case QR contains JSON)
       try {
@@ -53,6 +68,7 @@ const ScanQR = () => {
       let longitude = null;
 
       if (navigator.geolocation) {
+        setLoadingStep('Récupération de la localisation...');
         await new Promise((resolve) => {
           navigator.geolocation.getCurrentPosition(
             (position) => {
@@ -63,7 +79,8 @@ const ScanQR = () => {
             () => {
               // Continue even if geolocation fails
               resolve();
-            }
+            },
+            { timeout: 5000 } // 5s timeout for geolocation
           );
         });
       }
@@ -75,11 +92,14 @@ const ScanQR = () => {
         throw new Error('Session ID invalide');
       }
       
+      setLoadingStep('Envoi de la présence au serveur...');
+      
       console.log("=== SENDING ATTENDANCE MARK ===");
       console.log("QR Data:", qrData);
       console.log("Parsed values:", { sessionId, qrToken });
       console.log("Converted sessionId:", numSessionId);
       console.log("Coordinates:", { latitude, longitude });
+      console.log("API URL:", window.location.hostname);
       
       const result = await attendancesAPI.mark(numSessionId, {
         status: 'present',
@@ -88,8 +108,10 @@ const ScanQR = () => {
         longitude,
       });
 
+      clearTimeout(loadingTimeoutRef.current);
       console.log("Response:", result);
       setScanResult(result);
+      setLoadingStep('');
       setToast({
         type: 'success',
         message: '✅ Présence enregistrée avec succès!',
@@ -100,11 +122,19 @@ const ScanQR = () => {
         navigate('/student/attendance');
       }, 3000);
     } catch (err) {
+      clearTimeout(loadingTimeoutRef.current);
+      console.error("==== SCAN ERROR ====");
+      console.error("Error object:", err);
+      console.error("Error message:", err.message);
+      console.error("Error code:", err.code);
+      console.error("Error response:", err.response);
+      
       const errorMsg = getErrorMessage(err);
       setToast({
         type: 'error',
         message: `Erreur: ${errorMsg}`,
       });
+      setLoadingStep('');
       setIsLoading(false);
       setScanInProgress(true);
     }
@@ -193,7 +223,7 @@ const ScanQR = () => {
                 <div className="inline-flex items-center justify-center">
                   <div className="w-12 h-12 border-4 border-indigo-500/30 border-t-indigo-500 rounded-full animate-spin"></div>
                 </div>
-                <p className="text-gray-300 font-medium">Enregistrement de votre présence...</p>
+                <p className="text-gray-300 font-medium">{loadingStep || 'Enregistrement de votre présence...'}</p>
                 <p className="text-gray-500 text-sm">Veuillez patienter</p>
               </div>
             ) : (

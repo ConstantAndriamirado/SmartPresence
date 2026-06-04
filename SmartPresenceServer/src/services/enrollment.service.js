@@ -149,6 +149,12 @@ class EnrollmentService {
     });
   }
 
+  async getCourseById(course_id) {
+    return prisma.course.findUnique({
+      where: { id: Number(course_id) }
+    });
+  }
+
 }
 
 

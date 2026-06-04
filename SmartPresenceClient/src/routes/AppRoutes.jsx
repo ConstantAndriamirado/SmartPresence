@@ -10,6 +10,7 @@ import ChangePassword from '../pages/ChangePassword';
 import Dashboard from '../pages/Dashboard';
 import Profile from '../pages/common/Profile';
 import Notifications from '../pages/common/Notifications';
+import NetworkDiagnostics from '../pages/shared/NetworkDiagnostics';
 
 // Student pages
 import StudentDashboard from '../pages/student/StudentDashboard';
@@ -44,6 +45,7 @@ const AppRoutes = () => {
       <Routes>
           {/* Public routes */}
           <Route path="/login" element={<Login />} />
+          <Route path="/diagnostics" element={<NetworkDiagnostics />} />
 
           {/* Protected routes - all authenticated users */}
           <Route

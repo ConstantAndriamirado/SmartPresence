@@ -1,13 +1,34 @@
 import enrollmentService from "../services/enrollment.service.js";
+import sessionService from "../services/session.service.js";
 
 class EnrollmentController {
   async enroll(req, res) {
     try {
-      const { student_id, course_id } = req.body;
+      const { group_id, course_id, session_date, start_time, end_time } = req.body;
 
-      const result = await enrollmentService.enrollStudent(req.user, student_id, course_id);
+      // Check if the course exists and get teacher_id
+      const course = await enrollmentService.getCourseById(course_id);
+      if (!course) {
+        return res.status(404).json({ error: "Course not found." });
+      }
 
-      res.status(201).json({ data: result });
+      // Only admin or the teacher of the course can create sessions
+      if (req.user.role !== 'admin' && course.teacher_id !== req.user.id) {
+        return res.status(403).json({ error: "Only the course teacher or admin can create sessions." });
+      }
+
+      const sessionData = {
+        course_id: Number(course_id),
+        teacher_id: course.teacher_id,
+        group_id: Number(group_id),
+        session_date: new Date(session_date),
+        start_time: new Date(`${session_date}T${start_time}`),
+        end_time: new Date(`${session_date}T${end_time}`),
+      };
+
+      const session = await sessionService.createSession(sessionData);
+
+      res.status(201).json({ data: session });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }
@@ -15,8 +36,8 @@ class EnrollmentController {
 
   async getAll(req, res) {
     try {
-      const data = await enrollmentService.getEnrollments();
-      res.json({ data });
+      const sessions = await sessionService.getAllSessions();
+      res.json({ data: sessions });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }
@@ -35,8 +56,19 @@ class EnrollmentController {
 
   async delete(req, res) {
     try {
-      await enrollmentService.deleteEnrollment(req.params.id);
-      res.json({ data: { message: "Enrollment removed successfully" } });
+      const sessionId = Number(req.params.id);
+      const session = await sessionService.getSessionById(sessionId);
+      if (!session) {
+        return res.status(404).json({ error: "Session not found." });
+      }
+
+      // Only admin or the teacher of the course can delete sessions
+      if (req.user.role !== 'admin' && session.teacher_id !== req.user.id) {
+        return res.status(403).json({ error: "Only the course teacher or admin can delete sessions." });
+      }
+
+      await sessionService.deleteSession(sessionId);
+      res.json({ data: { message: "Session deleted successfully" } });
     } catch (error) {
       res.status(500).json({ error: error.message });
     }

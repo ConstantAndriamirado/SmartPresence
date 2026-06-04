@@ -75,9 +75,15 @@ class DashboardService {
       })
     ]);
 
+    // Compute total sessions for these courses
+    const totalSessions = await prisma.session.count({ where: { course_id: { in: courseIds } } });
+
     return {
-      totalCourses: courses.length,
-      totalStudents,
+      // Keys in snake_case to match frontend expectations
+      total_courses: courses.length,
+      total_sessions: totalSessions,
+      total_attendances: totalPresent + totalAbsent,
+      total_students: totalStudents,
       attendance: {
         present: totalPresent,
         absent: totalAbsent

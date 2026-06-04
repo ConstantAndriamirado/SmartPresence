@@ -5,12 +5,24 @@ const FormModal = ({ isOpen, title, fields, onSubmit, onClose, submitLabel = 'Cr
   const [formData, setFormData] = useState(initialData || {});
   const [errors, setErrors] = useState({});
 
+  const generateCode = () => {
+    const prefix = 'BD';
+    const number = Math.floor(100 + Math.random() * 900);
+    return `${prefix}${number}`;
+  };
+
   // Update formData when initialData changes
   useEffect(() => {
     if (initialData) {
       setFormData(initialData);
     } else {
-      setFormData({});
+      const newFormData = {};
+      fields.forEach(field => {
+        if (field.name === 'code' && !newFormData.code) {
+          newFormData.code = generateCode();
+        }
+      });
+      setFormData(newFormData);
     }
     setErrors({});
   }, [initialData, isOpen]);
@@ -68,6 +80,7 @@ const FormModal = ({ isOpen, title, fields, onSubmit, onClose, submitLabel = 'Cr
                   name={field.name}
                   value={formData[field.name] || ''}
                   onChange={handleChange}
+                  disabled={field.disabled}
                   className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:outline-none focus:border-indigo-500"
                 >
                   <option value="">Sélectionner...</option>
@@ -83,6 +96,7 @@ const FormModal = ({ isOpen, title, fields, onSubmit, onClose, submitLabel = 'Cr
                   value={formData[field.name] || ''}
                   onChange={handleChange}
                   rows={field.rows || 3}
+                  disabled={field.disabled}
                   className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:outline-none focus:border-indigo-500"
                 />
               ) : field.type === 'checkbox' ? (
@@ -91,6 +105,7 @@ const FormModal = ({ isOpen, title, fields, onSubmit, onClose, submitLabel = 'Cr
                   name={field.name}
                   checked={formData[field.name] || false}
                   onChange={handleChange}
+                  disabled={field.disabled}
                   className="w-4 h-4"
                 />
               ) : (
@@ -100,6 +115,7 @@ const FormModal = ({ isOpen, title, fields, onSubmit, onClose, submitLabel = 'Cr
                   value={formData[field.name] || ''}
                   onChange={handleChange}
                   placeholder={field.placeholder}
+                  disabled={field.disabled}
                   className="w-full px-4 py-2 bg-gray-700 border border-gray-600 text-white rounded-lg focus:outline-none focus:border-indigo-500"
                 />
               )}

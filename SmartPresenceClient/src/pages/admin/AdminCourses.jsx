@@ -77,8 +77,8 @@ const AdminCourses = () => {
   };
 
   const courseFields = [
+    { name: 'code', label: 'Code du cours', required: true, disabled: true },
     { name: 'name', label: 'Nom du cours', required: true },
-    { name: 'code', label: 'Code (ex: BD101)', required: true },
     {
       name: 'teacher_id',
       label: 'Professeur',
@@ -125,8 +125,8 @@ const AdminCourses = () => {
         {/* Courses Table */}
         <DataTable
           columns={[
-            { key: 'name', label: 'Nom' },
             { key: 'code', label: 'Code' },
+            { key: 'name', label: 'Nom' },
             { key: 'teacher_name', label: 'Professeur' },
             { key: 'dept_name', label: 'Département' },
           ]}

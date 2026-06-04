@@ -26,14 +26,19 @@ export const courseController = {
   // Seuls les teachers et admins peuvent créer un cours
   async createCourse(req, res) {
     try {
-      const { name, code, description, department_id } = req.body;
+      const { name, code, description, department_id, teacher_id } = req.body;
+
+      let finalTeacherId = req.user.id;
+      if (req.user.role === 'admin' && teacher_id) {
+        finalTeacherId = Number(teacher_id);
+      }
 
       const course = await courseService.createCourse({
         name,
         code,
         description,
         department_id: department_id ? Number(department_id) : null,
-        teacher_id: req.user.id,
+        teacher_id: finalTeacherId,
       });
 
       res.status(201).json({ data: course });
@@ -55,7 +60,11 @@ export const courseController = {
         return res.status(403).json({ error: 'Accès refusé.' });
       }
 
-      const updated = await courseService.updateCourse(id, req.body);
+      const updateData = { ...req.body };
+      if (updateData.teacher_id) updateData.teacher_id = Number(updateData.teacher_id);
+      if (updateData.department_id) updateData.department_id = Number(updateData.department_id);
+
+      const updated = await courseService.updateCourse(id, updateData);
       res.json({ data: updated });
     } catch (err) {
       console.error(err);
